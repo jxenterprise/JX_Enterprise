@@ -366,6 +366,7 @@ Registro acumulativo: se suma, nunca se borra.
   - ⚠ Requiere cambiar en Cloudflare: Settings → Builds → **Build output directory = `sitio`**
     ANTES de fusionar a `main` (si no, la web publicada sale vacía). El cambio no afecta la
     versión ya publicada: solo aplica a los próximos despliegues.
+  - JX cambió en Cloudflare el **directorio de salida a `sitio`** (1-dic-2026, ~19:35 COT).
 
 ## Cómo se publica (flujo de trabajo)
 
