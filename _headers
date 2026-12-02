@@ -1,3 +1,9 @@
+# =====================================================================
+# JX ENTERPRISE — cabeceras de Cloudflare Pages
+# Seguridad para todo el sitio + caché: CSS/JS siempre revalidados
+# (nunca se ven estilos viejos tras un cambio); imágenes y videos 30 días.
+# ⚠ Si cambias una imagen, cámbiale el nombre de archivo para saltar la caché.
+# =====================================================================
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
@@ -17,3 +23,10 @@
 /video/*
   Cache-Control: public, max-age=2592000
   Accept-Ranges: bytes
+
+/site.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=86400
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8

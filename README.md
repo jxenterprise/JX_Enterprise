@@ -1,13 +1,18 @@
 # JX Enterprise — Web oficial
 
 Sitio principal de la marca. HTML, CSS y JavaScript puros, sin frameworks ni compilación.
-Pensado para publicarse en **Cloudflare Pages** en el dominio **jx-enterprise.com**.
+Publicado en **Cloudflare Pages**: **https://jx-enterprise.pages.dev/**
+(dominio propio `jx-enterprise.com` pendiente).
+
+> **Última actualización:** 1-dic-2026, 18:58 (hora de Colombia) — rediseño editorial, auditoría
+> responsive en Android e iPhone, carpetas ordenadas y corrección de la vista previa en WhatsApp.
+> El detalle técnico completo está en `CLAUDE.md`.
 
 ---
 
 ## 1. Verlo en tu computador
 
-Descomprime la carpeta y abre `index.html` con doble clic. Funciona casi todo.
+Abre `index.html` con doble clic. Funciona casi todo.
 
 El formulario de contacto necesita servidor. Para probarlo completo:
 
@@ -19,27 +24,47 @@ Y abre `http://localhost:8788`.
 
 ---
 
-## 2. Publicarlo en Cloudflare Pages
+## 2. Carpetas
 
-### Paso 1 — Comprar el dominio
-Todavía no tienes `jx-enterprise.com`. Cómpralo primero (en Cloudflare mismo es lo más cómodo,
-así queda todo en un solo panel). Sin el dominio, el sitio funciona igual pero en una dirección
-tipo `jx-enterprise.pages.dev`.
+```
+/                     index.html, 404.html, páginas legales y archivos de configuración
+css/styles.css        todo el diseño (colores y tipos en :root, al principio)
+js/script.js          todo el comportamiento
+img/marca/            logos, letras J y X, imagen para compartir (og-image)
+img/iconos/           favicon e iconos del celular (únicos PNG/ICO permitidos)
+img/portafolio/       capturas de trabajos, mockups y testimonios
+img/videos/           portadas de los reels
+video/                los 4 reels
+functions/            redirecciones y el endpoint del formulario (Cloudflare)
+```
 
-### Paso 2 — Crear el proyecto
-1. Entra a **Cloudflare → Workers & Pages → Create → Pages → Upload assets**.
-2. Arrastra el contenido de esta carpeta (no la carpeta comprimida, sino lo de adentro).
-3. Nombre del proyecto: `jx-enterprise`.
+Todas las imágenes van en **WebP** (salvo favicon e iconos). Si te llega una foto nueva en JPG/PNG,
+conviértela a WebP antes de meterla.
 
-### Paso 3 — Conectar el dominio
-En **Custom domains**, agrega `jx-enterprise.com` y `www.jx-enterprise.com`.
-El archivo `functions/_middleware.js` ya redirige el `www` al dominio principal con un 301.
+---
+
+## 3. Publicarlo en Cloudflare Pages
+
+### Si el proyecto está conectado a GitHub (recomendado)
+Cada `push` a la rama de producción redespliega solo en 1–2 minutos.
+- **Framework preset:** None · **Build command:** (vacío) · **Build output directory:** `/`
+- La carpeta `functions/` la detecta Cloudflare sola.
+
+### Si se sube a mano
+**Workers & Pages → tu proyecto → Create deployment → Upload assets** y arrastra el contenido de
+esta carpeta (lo de adentro, no la carpeta comprimida).
+
+### Conectar el dominio propio (cuando lo compres)
+1. **Custom domains** → agrega `jx-enterprise.com` y `www.jx-enterprise.com`.
+2. Reemplaza `jx-enterprise.pages.dev` por `jx-enterprise.com` en todos los archivos.
+3. En `functions/_middleware.js` pon `const DOMINIO_FINAL = 'jx-enterprise.com';`
+   (así el `.pages.dev` redirige solo con 301 y no se pierde posicionamiento).
 
 > Nunca uses un archivo `_redirects` con `/*` en Cloudflare Pages: provoca bucles infinitos.
 
-### Paso 4 — Activar el correo del formulario
-1. Crea una cuenta gratis en [resend.com](https://resend.com) (3.000 correos al mes).
-2. Verifica el dominio `jx-enterprise.com` dentro de Resend.
+### Activar el correo del formulario
+1. Crea una cuenta gratis en [resend.com](https://resend.com).
+2. Verifica el dominio dentro de Resend (necesitas el dominio propio).
 3. En Cloudflare → tu proyecto → **Settings → Variables and Secrets**, agrega:
 
 | Variable | Valor |
@@ -50,81 +75,115 @@ El archivo `functions/_middleware.js` ya redirige el `www` al dominio principal 
 
 4. Vuelve a desplegar.
 
-**Si te saltas este paso el sitio no se rompe:** el formulario detecta que el correo no está
-configurado y abre WhatsApp con el mensaje del cliente ya escrito.
+**Si te saltas este paso el sitio no se rompe:** el formulario abre WhatsApp con el mensaje del
+cliente ya escrito.
 
-### Paso 5 — Google
-1. Entra a **Google Search Console** y verifica la propiedad `jx-enterprise.com`.
-2. Envía el sitemap: `https://jx-enterprise.com/sitemap.xml`.
+### Google
+1. **Google Search Console** → verifica la propiedad del dominio actual.
+2. Envía el sitemap: `https://jx-enterprise.pages.dev/sitemap.xml`.
 3. **Nunca borres** el archivo de verificación que Google te pida subir.
+4. Si la vista previa de WhatsApp sale vieja, es caché: comparte el link con `?v=2` al final
+   o fuerza la actualización en el Sharing Debugger de Facebook.
 
 ---
 
-## 3. Qué cambiar y dónde
+## 4. Qué cambiar y dónde
 
-| Quiero cambiar… | Archivo | Dónde exactamente |
-|---|---|---|
-| Los colores de toda la web | `css/styles.css` | bloque `:root` del principio |
-| Los precios | `index.html` | los `<p class="card__price">` de cada tarjeta |
-| Un texto de servicio | `index.html` | sección `id="servicios"` |
-| El número de WhatsApp | `index.html` + `js/script.js` | busca `573150519663` |
-| El correo | `index.html` + `js/script.js` | busca `jxenterpriseshop` |
-| Los enlaces de redes | `index.html` | footer, `<a class="social pendiente">` |
-| Cuánto dura la animación de carga | `js/script.js` | constante `MIN_PRELOADER` (en milisegundos) |
-| Los nombres de proyectos | `index.html` | lista `<ul class="chips">` |
-| Los videos | `video/` | reemplaza el `.mp4` con el mismo nombre |
+Busca `ZONA EDITABLE` con Ctrl+F en `index.html`: cada zona explica qué se puede cambiar.
+
+| Zona / cosa | Qué cambia | Archivo | ¿Se repite en otro lado? |
+|---|---|---|---|
+| `ZONA EDITABLE · TEXTOS` | titular, párrafo y sellos del inicio | `index.html` | Sí: título y descripción del `<head>` |
+| `ZONA EDITABLE · PRECIOS` | los 10 precios "desde" | `index.html` | No |
+| `ZONA EDITABLE · CONTACTO` | WhatsApp, correo, ubicación, horario | `index.html` | Sí: botones de WhatsApp, `js/script.js`, datos estructurados, FAQ, 404, legales, `llms.txt` |
+| Colores de toda la web | | `css/styles.css` | bloque `:root` del principio |
+| Enlaces de redes | | `index.html` | footer, `<a class="social pendiente">` |
+| Preguntas frecuentes | | `index.html` | Sí: JSON-LD `FAQPage` del `<head>` |
+| Duración de la pantalla de carga | | `js/script.js` | constante `MIN_PRELOADER` (ms) |
+| Nombres de clientes | | `index.html` | lista `.clients__list` |
+| Videos | | `video/` | reemplaza el `.mp4` con el mismo nombre |
+| Imágenes | | `img/…` | **las cambia JX** (convertir a WebP y cuidar el peso) |
+
+Pasos: busca la zona → cambia solo lo que dice el comentario → guarda → `git push` (o súbelo a
+Cloudflare). En 1–2 minutos está en vivo.
 
 ---
 
-## 4. Lo que falta por completar
+## 5. Lo que falta por completar
 
-Busca `{POR CONFIRMAR}` en los archivos. Hay 20 marcadores:
+Busca `{POR CONFIRMAR}` en los archivos. Hay 21 marcadores:
 
 - **10 precios** de servicios en `index.html`
 - **6 enlaces de redes** en el footer (Instagram, Facebook, TikTok, Threads, X, YouTube)
 - **Razón social y NIT** en `privacidad.html` y `terminos.html`
 - **Dirección física** en `privacidad.html` y `terminos.html`
+- **Dominio propio** en `functions/_middleware.js`
 
 Para activar un icono de red social: pon la URL real en el `href` y borra la palabra
 `pendiente` de su `class`. Mientras tanto quedan ocultos, así nadie se topa con un enlace roto.
 
 ---
 
-## 5. Qué trae incluido
+## 6. Qué trae incluido
+
+**Diseño (1-dic-2026)**
+- "Diseño JX" editorial: negro, plata y dorado del logo; Cormorant Garamond + Inter
+- Botones planos, sin neón ni brillos; filetes finos y numeración de secciones
+- Pantalla de carga con el logo y barra dorada (se conserva)
+- La J y la X del logo separadas con el nombre de cada fundador
 
 **Rendimiento**
 - Imágenes en WebP, videos comprimidos de 50 MB a 5,3 MB
-- Fuentes de Google cargadas sin bloquear el renderizado
-- `loading="lazy"` en todas las imágenes menos el logo
+- Fuentes de Google sin bloquear el renderizado
+- `fetchpriority="high"` en el monograma del inicio; `loading="lazy"` en el resto
 - `preload="none"` en los videos: solo cargan si el visitante les da play
-- Sin librerías externas, sin frameworks, sin bundle de JavaScript
+- Sin librerías externas ni frameworks
 
 **Posicionamiento**
 - Title y meta description propios en cada página
-- Canonical, Open Graph completo, Twitter Card
+- Canonical, Open Graph completo (imagen con URL absoluta), Twitter Card
 - Etiquetas geográficas de Cartagena
-- JSON-LD con `Organization`, `WebSite` y `ProfessionalService` con catálogo de los 10 servicios
-- `sitemap.xml`, `robots.txt` que permite bots de IA, `llms.txt`, página 404 propia
+- JSON-LD con `Organization`, `WebSite`, `ProfessionalService` (10 servicios) y `FAQPage`
+- `sitemap.xml`, `robots.txt` que permite bots de IA, `llms.txt`, `site.webmanifest`, 404 propia
 - Un solo `<h1>` por página
 
 **Accesibilidad**
-- Enlace para saltar al contenido, contornos de foco visibles
-- `alt` en todas las imágenes, etiquetas ARIA en el menú y los botones
-- Menú móvil no enfocable cuando está cerrado
+- Enlace para saltar al contenido, foco visible, menú con teclado (Escape cierra)
+- `alt` en todas las imágenes, etiquetas ARIA, errores del formulario enlazados al campo
 - Respeta `prefers-reduced-motion`
-- Campos de formulario a 16 px para que iPhone no haga zoom solo
+- Campos a 16 px para que iPhone no haga zoom; áreas táctiles de 48 px; zonas seguras del iPhone
 
-**Responsive verificado**
-320 · 360 · 380 · 414 · 480 · 500 · 600 · 768 · 820 · 900 · 1024 · 1200 · 1440 · 1920 px
+**Responsive verificado (1-dic-2026)**
+320 · 360 · 375 · 390 · 412 · 430 · 480 · 600 · 768 · 820 · 900 · 1024 · 1280 · 1440 · 1920 px,
+más emulación de iPhone SE, iPhone 15 Pro Max, Pixel 7 y Galaxy S9+. 0 errores de consola.
 
 **Legal**
-Tratamiento de datos, términos y condiciones, cookies con aviso, PQR y aviso de derechos de autor,
-conforme a la normativa colombiana vigente.
+Tratamiento de datos, términos y condiciones, cookies con aviso (Aceptar / Solo las necesarias con el
+mismo peso y opción de cambiarlo desde el footer), PQR y aviso de derechos de autor, conforme a la
+normativa colombiana vigente.
 
 ---
 
-## 6. Aviso
+## 7. Propiedad y respaldo
+
+El código, el diseño y el contenido son propiedad de **JX Enterprise**. El sitio vive en la cuenta
+de Cloudflare de JX y el código en GitHub (`jxenterprise/JX_Enterprise`).
+**Backup:** el repositorio de GitHub es el respaldo; además puedes descargar el ZIP desde GitHub
+(Code → Download ZIP) cuando quieras.
+
+---
+
+## 8. Aviso
 
 Los textos legales son un punto de partida sólido, pero no son asesoría jurídica.
 Antes de operar en firme, conviene que un abogado los revise y que completes razón social,
 NIT y dirección física.
+
+---
+
+## Historial
+
+- **24-ago-2026** — Creación del sitio.
+- **1-dic-2026, 18:58 (COT)** — Rediseño editorial completo, FAQ nueva, J y X en HD, carpetas de
+  imágenes ordenadas, todo en WebP, dominio corregido a `jx-enterprise.pages.dev` (arregla la vista
+  previa en WhatsApp), legales con `noindex`, `site.webmanifest`, auditoría responsive en Android e iPhone.

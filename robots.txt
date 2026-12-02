@@ -1,8 +1,8 @@
-# JX Enterprise — https://jx-enterprise.com
+# JX Enterprise — https://jx-enterprise.pages.dev (dominio provisional)
 User-agent: *
 Allow: /
 
-# Bots de IA: permitidos (ayudan a que nos encuentren)
+# Bots de IA: permitidos explícitamente (ayudan a que nos citen y encuentren)
 User-agent: GPTBot
 Allow: /
 
@@ -15,4 +15,10 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://jx-enterprise.com/sitemap.xml
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://jx-enterprise.pages.dev/sitemap.xml
