@@ -322,3 +322,15 @@ Registro acumulativo: se suma, nunca se borra.
   - Verificado con Playwright: 0 errores de consola, 0 scroll horizontal en 320, 360, 375, 390, 412,
     430, 480, 600, 768, 820, 900, 1024, 1280, 1440 y 1920 px; emulación iPhone SE, iPhone 15 Pro Max,
     Pixel 7 y Galaxy S9+ (imágenes, menú, cookies, fundadores).
+  - Publicación: PR jxenterprise/JX_Enterprise#1 (rama `claude/pensive-maxwell-n0lihb`) revisado en la
+    vista previa de Cloudflare (`https://claude-pensive-maxwell-n0lih.jx-enterprise.pages.dev`) y
+    **fusionado a `main` con aprobación de JX el 1-dic-2026** → Cloudflare Pages publica `main` en
+    `https://jx-enterprise.pages.dev`.
+
+## Cómo se publica (flujo de trabajo)
+
+1. Trabajar en una rama, hacer push y abrir PR contra `main`.
+2. Cloudflare Pages (conectado al repo) crea una **vista previa por rama** y la comenta en el PR.
+3. Revisar la vista previa en celular y computador.
+4. Fusionar a `main` **solo con permiso de JX** → se publica solo en 1–2 minutos.
+5. Anotar el cambio en el Historial de este archivo y del `README.md` con fecha y hora.
