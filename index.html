@@ -1,27 +1,41 @@
 <!DOCTYPE html>
+<!-- =====================================================================
+     JX ENTERPRISE — Página principal (one-page)
+     Sitio oficial de la marca. HTML semántico puro: todo el contenido
+     visible está escrito aquí (nada se inyecta por JavaScript).
+     Estilos: css/styles.css · Comportamiento: js/script.js
+     Diseño: "Diseño JX" editorial (negro + plateado + dorado), rediseño
+     del 1-dic-2026. Ver CLAUDE.md antes de tocar nada.
+     ===================================================================== -->
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JX Enterprise | Páginas web y servicios digitales en Cartagena</title>
-<meta name="description" content="Diseñamos páginas web, tiendas online y hojas de vida profesionales. Documentos, diseño, video y acompañamiento digital. Cartagena, Colombia — atendemos todo el país.">
-<link rel="canonical" href="https://jx-enterprise.com/">
+<meta name="description" content="Páginas web, tiendas online, hojas de vida, documentos, diseño, video y acompañamiento digital. Estudio en Cartagena, Colombia — atendemos todo el país.">
+<!-- Dominio provisional de Cloudflare Pages. Cuando exista jx-enterprise.com,
+     cambiar TODAS las URL absolutas (canonical, og, twitter, JSON-LD, sitemap,
+     robots, llms.txt) — ver CLAUDE.md, sección "Dominio". -->
+<link rel="canonical" href="https://jx-enterprise.pages.dev/">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="JX Enterprise">
 <meta name="theme-color" content="#0a0a0b">
+<meta name="color-scheme" content="dark">
 
 <meta name="geo.region" content="CO-BOL">
 <meta name="geo.placename" content="Cartagena de Indias, Bolívar, Colombia">
 <meta name="geo.position" content="10.3910;-75.4794">
 <meta name="ICBM" content="10.3910, -75.4794">
 
+<!-- Open Graph: vista previa al compartir por WhatsApp, Facebook, Instagram… (URL ABSOLUTA) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JX Enterprise">
 <meta property="og:locale" content="es_CO">
-<meta property="og:url" content="https://jx-enterprise.com/">
+<meta property="og:url" content="https://jx-enterprise.pages.dev/">
 <meta property="og:title" content="JX Enterprise | Páginas web y servicios digitales">
 <meta property="og:description" content="Páginas web, tiendas online, hojas de vida, documentos y acompañamiento digital. Trabajo a la medida y atención directa. Cartagena, Colombia.">
-<meta property="og:image" content="https://jx-enterprise.com/img/og-image.jpg">
+<meta property="og:image" content="https://jx-enterprise.pages.dev/img/marca/og-image.webp">
+<meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo JX Enterprise en plateado y dorado sobre fondo negro">
@@ -29,31 +43,35 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JX Enterprise | Páginas web y servicios digitales">
 <meta name="twitter:description" content="Páginas web, tiendas online, hojas de vida y acompañamiento digital. Cartagena, Colombia.">
-<meta name="twitter:image" content="https://jx-enterprise.com/img/og-image.jpg">
+<meta name="twitter:image" content="https://jx-enterprise.pages.dev/img/marca/og-image.webp">
 
-<link rel="icon" href="img/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="img/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="img/iconos/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/iconos/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/iconos/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
+<!-- Fuentes de Google sin bloquear el render (preload + onload, con respaldo noscript) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap"></noscript>
 
 <link rel="stylesheet" href="css/styles.css">
 
+<!-- Datos estructurados (JSON-LD): Organization + WebSite + ProfessionalService + FAQPage.
+     ⚠ Teléfono, correo, horario y preguntas se repiten aquí: si cambian en la página, cambiarlos también aquí. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://jx-enterprise.com/#organizacion",
+      "@id": "https://jx-enterprise.pages.dev/#organizacion",
       "name": "JX Enterprise",
-      "url": "https://jx-enterprise.com/",
-      "logo": "https://jx-enterprise.com/img/icon-512.png",
-      "image": "https://jx-enterprise.com/img/og-image.jpg",
+      "url": "https://jx-enterprise.pages.dev/",
+      "logo": "https://jx-enterprise.pages.dev/img/iconos/icon-512.png",
+      "image": "https://jx-enterprise.pages.dev/img/marca/og-image.webp",
       "email": "jxenterpriseshop@gmail.com",
       "telephone": "+573150519663",
       "founder": [
@@ -69,22 +87,23 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://jx-enterprise.com/#website",
-      "url": "https://jx-enterprise.com/",
+      "@id": "https://jx-enterprise.pages.dev/#website",
+      "url": "https://jx-enterprise.pages.dev/",
       "name": "JX Enterprise",
       "inLanguage": "es-CO",
-      "publisher": { "@id": "https://jx-enterprise.com/#organizacion" }
+      "publisher": { "@id": "https://jx-enterprise.pages.dev/#organizacion" }
     },
     {
       "@type": "ProfessionalService",
-      "@id": "https://jx-enterprise.com/#negocio",
+      "@id": "https://jx-enterprise.pages.dev/#negocio",
       "name": "JX Enterprise",
       "description": "Estudio de diseño y desarrollo web y servicios digitales profesionales en Cartagena, Colombia.",
-      "url": "https://jx-enterprise.com/",
-      "image": "https://jx-enterprise.com/img/og-image.jpg",
+      "url": "https://jx-enterprise.pages.dev/",
+      "image": "https://jx-enterprise.pages.dev/img/marca/og-image.webp",
       "telephone": "+573150519663",
       "email": "jxenterpriseshop@gmail.com",
       "priceRange": "$$",
+      "parentOrganization": { "@id": "https://jx-enterprise.pages.dev/#organizacion" },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Cartagena de Indias",
@@ -114,6 +133,24 @@
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Acompañamiento digital personalizado" } }
         ]
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jx-enterprise.pages.dev/#preguntas",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Atienden solo en Cartagena?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Estamos en Cartagena de Indias y atendemos clientes en toda Colombia por WhatsApp, correo y el formulario de la página." } },
+        { "@type": "Question", "name": "¿Puedo ver el trabajo antes de pagarlo completo?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sí. Te mostramos una muestra o un avance antes del pago final y puedes pedir los cambios que quieras. Nada se entrega sin tu aprobación." } },
+        { "@type": "Question", "name": "¿En qué formato entregan la hoja de vida?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Primero recibes una muestra en PDF con marca de agua para revisarla. Después del pago recibes el archivo final en PDF y en Word editable, sin marcas." } },
+        { "@type": "Question", "name": "¿Cómo sé cuánto me va a costar?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Antes de empezar te pasamos el precio total por escrito, con lo que incluye, lo que no incluye y el tiempo de entrega. Sin costos escondidos." } },
+        { "@type": "Question", "name": "¿Me ayudan si no sé manejar internet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sí. Con el acompañamiento digital personalizado te guiamos paso a paso en correos, citas, trámites en línea, formularios y plataformas del Estado." } },
+        { "@type": "Question", "name": "¿Cuál es el horario de atención?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Atendemos de lunes a sábado, de 8:00 a.m. a 8:00 p.m." } }
+      ]
     }
   ]
 }
@@ -121,9 +158,17 @@
 </head>
 <body>
 
+<!-- ===========================================================
+     PANTALLA DE CARGA (preloader)
+     Qué es: logo dorado + barra dorada + porcentaje, mínimo 2 s.
+     Función: presentación de marca mientras carga la página.
+     Depende de: .preloader en styles.css y el bloque 1 de script.js.
+     ⚠ JX pidió conservarla. Si falla el JS, se oculta sola a los 7 s.
+     =========================================================== -->
 <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Cargando JX Enterprise">
   <div class="preloader__inner">
-    <img class="preloader__logo" src="img/logo-jx-dorado.webp" alt="" width="420" height="357" fetchpriority="high">
+    <img class="preloader__logo" src="img/marca/logo-jx-dorado.webp" alt="" width="420" height="357">
+    <p class="preloader__name">JX Enterprise</p>
     <div class="preloader__track"><span class="preloader__fill" id="preFill"></span></div>
     <p class="preloader__pct"><span id="prePct">0</span>%</p>
   </div>
@@ -131,201 +176,327 @@
 
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+<!-- ===========================================================
+     HEADER FIJO
+     Qué es: logo, navegación, botón "Cotizar" y hamburguesa (≤900px).
+     Función: navegación siempre a mano. El botón lleva al formulario;
+              el WhatsApp vive en el botón flotante (regla: uno solo).
+     Depende de: .header, .nav, .burger (CSS) · bloques 2 y 3 (JS).
+     =========================================================== -->
 <header class="header" id="header">
   <div class="container header__row">
-    <a class="brand" href="#inicio" aria-label="JX Enterprise, inicio">
-      <img src="img/logo-jx-dorado.webp" alt="Logo de JX Enterprise" width="420" height="357">
+    <a class="brand" href="#inicio" aria-label="JX Enterprise, ir al inicio">
+      <img src="img/marca/logo-jx-dorado.webp" alt="" width="420" height="357">
       <span class="brand__name">JX <em>Enterprise</em></span>
     </a>
 
     <nav class="nav" id="nav" aria-label="Navegación principal">
       <ul class="nav__list">
         <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#proceso">Cómo trabajamos</a></li>
+        <li><a href="#proceso">Proceso</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
         <li><a href="#testimonios">Clientes</a></li>
         <li><a href="#fundadores">Nosotros</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
       </ul>
+      <a class="btn btn--primary nav__cta" href="#contacto">Cotizar mi proyecto</a>
     </nav>
 
-    <a class="btn btn--gold header__cta" href="https://wa.me/573150519663?text=Hola%20JX%20Enterprise%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20un%20servicio" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96s-.47-.15-.67.15-.77.96-.94 1.16-.35.22-.65.08a8.2 8.2 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.06c-.17-.3 0-.46.13-.6l.45-.53a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.53c0-.15-.67-1.6-.92-2.2s-.49-.5-.67-.51h-.57a1.1 1.1 0 0 0-.8.37 3.35 3.35 0 0 0-1.04 2.48 5.8 5.8 0 0 0 1.22 3.09 13.3 13.3 0 0 0 5.1 4.5c.71.31 1.27.5 1.7.63a4.1 4.1 0 0 0 1.88.12 3.07 3.07 0 0 0 2-1.42 2.5 2.5 0 0 0 .18-1.41c-.07-.13-.27-.2-.57-.35zM12.04 2A9.9 9.9 0 0 0 2.1 11.9a9.8 9.8 0 0 0 1.32 4.94L2 22l5.3-1.38a9.9 9.9 0 0 0 4.73 1.2h.01A9.9 9.9 0 0 0 22 11.92 9.9 9.9 0 0 0 12.04 2m5.8 15.7a8.2 8.2 0 0 1-11.6.68l-.34-.25-3.13.82.83-3.06-.2-.31a8.22 8.22 0 1 1 14.44-4.02 8.2 8.2 0 0 1-2 6.14z"/></svg>
-      <span>WhatsApp</span>
-    </a>
+    <a class="btn btn--line header__cta" href="#contacto">Cotizar</a>
 
     <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </button>
   </div>
 </header>
+<div class="nav-scrim" id="navScrim" hidden></div>
 
 <main id="contenido">
 
+  <!-- ===========================================================
+       HERO
+       Qué es: titular principal (único h1), propuesta de valor,
+               acciones y el monograma JX en grande.
+       Función: decir en 5 segundos quiénes somos y qué hacemos.
+       Depende de: .hero, .hero__grid, .monogram (CSS).
+       =========================================================== -->
   <section class="hero" id="inicio">
-    <div class="hero__glow" aria-hidden="true"></div>
-    <div class="container hero__inner">
-      <p class="eyebrow reveal">Cartagena, Colombia · Atendemos todo el país</p>
-      <h1 class="hero__title reveal">
-        Todo lo digital de tu negocio,<br>
-        <span class="grad-gold">en un solo lugar</span>
-      </h1>
-      <p class="hero__lead reveal">
-        Somos <strong>JX Enterprise</strong>. Creamos páginas web que venden, tiendas online,
-        hojas de vida que abren puertas y todos los documentos y contenidos digitales que
-        necesitas — con atención directa, sin intermediarios y a un precio justo.
-      </p>
-      <div class="hero__actions reveal">
-        <a class="btn btn--gold btn--lg" href="https://wa.me/573150519663?text=Hola%20JX%20Enterprise%2C%20quiero%20cotizar%20un%20servicio" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-        <a class="btn btn--ghost btn--lg" href="#servicios">Ver todo lo que hacemos</a>
+    <div class="container hero__grid">
+
+      <!-- ▼▼▼ ZONA EDITABLE · TEXTOS ▼▼▼
+           QUÉ CAMBIAR: el titular, el párrafo y los 4 sellos del hero.
+           CÓMO: cambia el texto que está entre > y < sin borrar las etiquetas.
+           EJEMPLO: <em>en un solo lugar</em>  →  <em>en las mejores manos</em>
+           LÍMITE: titular máx. 50 caracteres; párrafo máx. 260; cada sello máx. 32.
+           ⚠ SE REPITE EN: <title>, meta description y og:description del <head> (los cambia JX).
+           NO TOCAR: class, div, span, ni nada fuera de esta zona.
+      -->
+      <div class="hero__copy">
+        <p class="eyebrow reveal"><span class="eyebrow__n">Estudio digital</span>Cartagena de Indias · Toda Colombia</p>
+        <h1 class="hero__title reveal">
+          Todo lo digital de tu negocio, <em>en un solo lugar</em>
+        </h1>
+        <p class="hero__lead reveal">
+          Somos JX Enterprise. Creamos páginas web que venden, tiendas online, hojas de vida
+          que abren puertas y los documentos y contenidos que necesitas, con atención directa,
+          sin intermediarios y a un precio justo.
+        </p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary btn--lg" href="#contacto">Cotizar mi proyecto</a>
+          <a class="link-arrow" href="#servicios">Ver los 10 servicios <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="hero__marks reveal" aria-label="Lo que garantizamos">
+          <li>Entregas verificadas</li>
+          <li>Clientes reales</li>
+          <li>Información protegida</li>
+          <li>Acompañamiento después de entregar</li>
+        </ul>
       </div>
-      <ul class="hero__marks reveal" aria-label="Sellos de confianza">
-        <li><span aria-hidden="true">✓</span> Entregas verificadas</li>
-        <li><span aria-hidden="true">✓</span> Clientes reales</li>
-        <li><span aria-hidden="true">✓</span> Información protegida</li>
-        <li><span aria-hidden="true">✓</span> Acompañamiento después de entregar</li>
-      </ul>
+      <!-- ▲▲▲ FIN ZONA EDITABLE · TEXTOS ▲▲▲ -->
+
+      <figure class="monogram reveal">
+        <span class="monogram__corner monogram__corner--tl" aria-hidden="true"></span>
+        <span class="monogram__corner monogram__corner--br" aria-hidden="true"></span>
+        <img src="img/marca/logo-jx-hd.webp" alt="Monograma JX de JX Enterprise en plata y oro" width="743" height="645" fetchpriority="high" decoding="async">
+        <figcaption class="monogram__cap">
+          <span><b>J</b> Jehanpier Estrada</span>
+          <span><b>X</b> Axael Siani</span>
+        </figcaption>
+      </figure>
+
     </div>
   </section>
 
-  <section class="section section--tight" aria-label="Presentación visual">
-    <div class="container">
-      <img class="shot shot--hero reveal" src="img/mockup-web.webp" alt="Páginas web de JX Enterprise vistas en computador, tablet y celular" width="575" height="473" loading="lazy" decoding="async">
+  <!-- ===========================================================
+       VITRINA (mockup de páginas web)
+       Qué es: imagen de páginas hechas por JX en varios dispositivos
+               + lo que incluye cada página web.
+       Función: prueba visual inmediata, justo debajo del hero.
+       Depende de: .showcase (CSS).
+       =========================================================== -->
+  <section class="section showcase" aria-labelledby="vitrina-titulo">
+    <div class="container showcase__grid">
+      <img class="showcase__img reveal" src="img/portafolio/mockup-web.webp" alt="Páginas web de JX Enterprise vistas en computador, tablet y celular" width="575" height="473" loading="lazy" decoding="async">
+      <div class="showcase__txt reveal">
+        <p class="eyebrow"><span class="eyebrow__n">Vitrina</span>Así se ve nuestro trabajo</p>
+        <h2 class="showcase__title" id="vitrina-titulo">Páginas rápidas, seguras y hechas para cada pantalla</h2>
+        <ul class="ticks">
+          <li>Diseño a la medida de tu marca, no plantillas repetidas</li>
+          <li>Se ve bien en celular, tablet, computador y televisor</li>
+          <li>Optimizada para aparecer en Google</li>
+          <li>Conectada a tu WhatsApp para que cada visita se vuelva cliente</li>
+          <li>Dominio, hosting y certificado de seguridad incluidos en el montaje</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="servicios">
+  <!-- ===========================================================
+       SERVICIOS — índice editorial de los 10 servicios
+       Qué es: lista numerada, agrupada en 4 frentes, con su precio
+               "desde" y un enlace que preselecciona el servicio
+               en el formulario (data-servicio → bloque 8 de script.js).
+       Función: la sección que vende; el visitante decide aquí.
+       Depende de: .svc-group, .svc (CSS).
+       =========================================================== -->
+  <section class="section" id="servicios" aria-labelledby="servicios-titulo">
     <div class="container">
-      <p class="eyebrow reveal">Servicios</p>
-      <h2 class="section__title reveal">Todo lo que hacemos por ti</h2>
-      <p class="section__lead reveal">
-        Diez frentes de trabajo, un solo equipo. Si es digital y lo necesitas resuelto bien,
-        aquí lo hacemos.
-      </p>
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow reveal"><span class="eyebrow__n">01</span>Servicios</p>
+          <h2 class="section__title reveal" id="servicios-titulo">Todo lo que hacemos por ti</h2>
+        </div>
+        <p class="section__lead reveal">
+          Diez frentes de trabajo, un solo equipo. Si es digital y lo necesitas resuelto bien,
+          aquí lo hacemos.
+        </p>
+      </header>
 
-      <div class="grid grid--cards">
+      <!-- ▼▼▼ ZONA EDITABLE · PRECIOS ▼▼▼
+           QUÉ CAMBIAR: solo el texto de los precios "desde" de cada servicio.
+           CÓMO: reemplaza {POR CONFIRMAR} por el valor, sin borrar las etiquetas.
+           EJEMPLO: <span class="svc__price-v">{POR CONFIRMAR}</span>  →  <span class="svc__price-v">$150.000 COP</span>
+           LÍMITE: máx. 16 caracteres por precio. Indicar moneda (COP) y si incluye IVA en la nota de abajo.
+           NO TOCAR: class, data-servicio, article, ni nada fuera de esta zona.
+      -->
+      <div class="svc-groups">
 
-        <article class="card reveal">
-          <span class="card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5zM3 8.5h18M6 6.2h.01M8.4 6.2h.01M10.8 6.2h.01"/></svg>
-          </span>
-          <h3>Páginas web y landing pages</h3>
-          <p>Sitios rápidos, modernos y adaptados a celular, tablet y computador. Con el diseño de tu marca, optimizados para Google y conectados a tu WhatsApp para que cada visita se vuelva cliente.</p>
-          <p class="card__price">Desde {POR CONFIRMAR}</p>
-        </article>
+        <div class="svc-group">
+          <h3 class="svc-group__name reveal">Web y ventas</h3>
+          <div class="svc-list">
+            <article class="svc reveal">
+              <span class="svc__n">01</span>
+              <div class="svc__body">
+                <h4 class="svc__title">Páginas web y landing pages</h4>
+                <p>Sitios rápidos, modernos y adaptados a celular, tablet y computador. Con el diseño de tu marca, optimizados para Google y conectados a tu WhatsApp.</p>
+              </div>
+              <div class="svc__meta">
+                <p class="svc__price">Desde <span class="svc__price-v">{POR CONFIRMAR}</span></p>
+                <a class="svc__go" href="#contacto" data-servicio="Página web o landing page">Cotizar <span aria-hidden="true">→</span><span class="sr-only"> páginas web</span></a>
+              </div>
+            </article>
+            <article class="svc reveal">
+              <span class="svc__n">02</span>
+              <div class="svc__body">
+                <h4 class="svc__title">Tiendas online y catálogos</h4>
+                <p>Vende tus productos las 24 horas. Catálogos digitales, fichas de producto, carrito o pedido directo por WhatsApp, lo que mejor le sirva a tu negocio.</p>
+              </div>
+              <div class="svc__meta">
+                <p class="svc__price">Desde <span class="svc__price-v">{POR CONFIRMAR}</span></p>
+                <a class="svc__go" href="#contacto" data-servicio="Tienda online o catálogo">Cotizar <span aria-hidden="true">→</span><span class="sr-only"> tiendas online</span></a>
+              </div>
+            </article>
+            <article class="svc reveal">
+              <span class="svc__n">03</span>
+              <div class="svc__body">
+                <h4 class="svc__title">Hosting, dominio y mantenimiento</h4>
+                <p>Te conseguimos el dominio, montamos el sitio, configuramos el certificado de seguridad y lo mantenemos al día. Tú te dedicas a tu negocio.</p>
+              </div>
+              <div class="svc__meta">
+                <p class="svc__price">Desde <span class="svc__price-v">{POR CONFIRMAR}</span></p>
+                <a class="svc__go" href="#contacto" data-servicio="Hosting, dominio y mantenimiento">Cotizar <span aria-hidden="true">→</span><span class="sr-only"> hosting y dominio</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
 
-        <article class="card reveal">
-          <span class="card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3 5h2l2.2 10.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2M9.5 20.2h.01M17 20.2h.01"/></svg>
-          </span>
-          <h3>Tiendas online y catálogos</h3>
-          <p>Vende tus productos las 24 horas. Catálogos digitales, fichas de producto, carrito o pedido directo por WhatsApp — lo que mejor le sirva a tu negocio.</p>
-          <p class="card__price">Desde {POR CONFIRMAR}</p>
-        </article>
+        <div class="svc-group">
+          <h3 class="svc-group__name reveal">Empleo y documentos</h3>
+          <div class="svc-list">
+            <article class="svc reveal">
+              <span class="svc__n">04</span>
+              <div class="svc__body">
+                <h4 class="svc__title">Hojas de vida profesionales</h4>
+                <p>Tu experiencia bien contada y bien diseñada, con un formato que se lee igual de bien en papel que en los filtros digitales de las empresas. Entrega en PDF y Word editable.</p>
+              </div>
+              <div class="svc__meta">
+                <p class="svc__price">Desde <span class="svc__price-v">{POR CONFIRMAR}</span></p>
+                <a class="svc__go" href="#contacto" data-servicio="Hoja de vida profesional">Cotizar <span aria-hidden="true">→</span><span class="sr-only"> hojas de vida</span></a>
+              </div>
+            </article>
+            <article class="svc reveal">
+              <span class="svc__n">05</span>
+              <div class="svc__body">
+                <h4 class="svc__title">Cartas y apoyo para conseguir empleo</h4>
+                <p>Cartas de presentación, laborales y de recomendación, mensajes para postularte y acompañamiento para aplicar a vacantes en línea.</p>
+              </div>
+              <div class="svc__meta">
+                <p class="svc__price">Desde <span class="svc__price-v">{POR CONFIRMAR}</span></p>
+                <a class="svc__go" href="#contacto" data-servicio="Carta de presentación o apoyo para empleo">Cotizar <span aria-hidden="true">→</span><span class="sr-only"> cartas y apoyo para empleo</span></a>
+              </div>
+            </article>
+            <article class="svc reveal">
+              <span class="svc__n">06</span>
+              <div class="svc__body">
+                <h4 class="svc__title">Documentos y trámites digitales</h4>
+                <p>Cuentas de cobro, cotizaciones, contratos sencillos, certificados, formatos y armado de anexos en PDF. Bien presentados, listos para enviar y firmar.</p>
+              </div>
+              <div class="svc__meta">
+                <p class="svc__price">Desde <span class="svc__price-v">{POR CONFIRMAR}</span></p>
+                <a class="svc__go" href="#contacto" data-servicio="Documentos y trámites">Cotizar <span aria-hidden="true">→</span><span class="sr-only"> documentos y trámites</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
 
-        <article class="card reveal">
-          <span class="card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 0c2.5 2.4 3.8 5.6 3.8 9s-1.3 6.6-3.8 9m0-18c-2.5 2.4-3.8 5.6-3.8 9s1.3 6.6 3.8 9M3.4 9h17.2M3.4 15h17.2"/></svg>
-          </span>
-          <h3>Hosting, dominio y mantenimiento</h3>
-          <p>Te conseguimos el dominio, montamos el sitio, configuramos el certificado de seguridad y lo mantenemos al día. Tú solo te dedicas a tu negocio.</p>
-          <p class="card__price">Desde {POR CONFIRMAR}</p>
-        </article>
+        <div class="svc-group">
+          <h3 class="svc-group__name reveal">Imagen y contenido</h3>
+          <div class="svc-list">
+            <article class="svc reveal">
+              <span class="svc__n">07</span>
+              <div class="svc__body">
+                <h4 class="svc__title">Diseño gráfico y piezas para redes</h4>
+                <p>Flyers, publicaciones, historias, portadas, tarjetas de presentación y material de marca. Diseño propio, nada de plantillas repetidas.</p>
+              </div>
+              <div class="svc__meta">
+                <p class="svc__price">Desde <span class="svc__price-v">{POR CONFIRMAR}</span></p>
+                <a class="svc__go" href="#contacto" data-servicio="Diseño gráfico o piezas para redes">Cotizar <span aria-hidden="true">→</span><span class="sr-only"> diseño gráfico</span></a>
+              </div>
+            </article>
+            <article class="svc reveal">
+              <span class="svc__n">08</span>
+              <div class="svc__body">
+                <h4 class="svc__title">Video y contenido digital</h4>
+                <p>Videos promocionales, reels para redes, edición, tarjetas de marca y contenido pensado para que la gente se detenga a mirar tu negocio.</p>
+              </div>
+              <div class="svc__meta">
+                <p class="svc__price">Desde <span class="svc__price-v">{POR CONFIRMAR}</span></p>
+                <a class="svc__go" href="#contacto" data-servicio="Video y contenido digital">Cotizar <span aria-hidden="true">→</span><span class="sr-only"> video y contenido</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
 
-        <article class="card reveal">
-          <span class="card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M6 3h8l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m8 0v4h4M8.5 12h7M8.5 15.5h7M8.5 8.6h3"/></svg>
-          </span>
-          <h3>Hojas de vida profesionales</h3>
-          <p>Tu experiencia bien contada y bien diseñada. Redacción, estructura y un formato que se lee igual de bien en papel que en los filtros digitales de las empresas. Entrega en PDF y Word editable.</p>
-          <p class="card__price">Desde {POR CONFIRMAR}</p>
-        </article>
-
-        <article class="card reveal">
-          <span class="card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zM3.4 6.8 12 13l8.6-6.2"/></svg>
-          </span>
-          <h3>Cartas y apoyo para conseguir empleo</h3>
-          <p>Cartas de presentación, cartas laborales y de recomendación, mensajes para postularte y acompañamiento para aplicar a vacantes en línea. Te ayudamos a dar el paso.</p>
-          <p class="card__price">Desde {POR CONFIRMAR}</p>
-        </article>
-
-        <article class="card reveal">
-          <span class="card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5zM8.4 7.5h7.2M8.4 11h7.2M8.4 14.5h4.4"/></svg>
-          </span>
-          <h3>Documentos y trámites digitales</h3>
-          <p>Cuentas de cobro, cotizaciones, contratos sencillos, certificados, formatos y armado de anexos en PDF. Todo bien presentado, listo para enviar y firmar.</p>
-          <p class="card__price">Desde {POR CONFIRMAR}</p>
-        </article>
-
-        <article class="card reveal">
-          <span class="card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.4" d="m14.5 3.5 6 6L8.8 21.2l-6 .9.9-6zM12.6 5.4l6 6"/></svg>
-          </span>
-          <h3>Diseño gráfico y piezas para redes</h3>
-          <p>Flyers, publicaciones, historias, portadas, tarjetas de presentación y material de marca. Diseño propio, nada de plantillas repetidas.</p>
-          <p class="card__price">Desde {POR CONFIRMAR}</p>
-        </article>
-
-        <article class="card reveal">
-          <span class="card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h9A1.5 1.5 0 0 1 15 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 3 16.5zM15 10.5l6-3.4v9.8l-6-3.4z"/></svg>
-          </span>
-          <h3>Video y contenido digital</h3>
-          <p>Videos promocionales, reels para redes, edición, tarjetas de marca y contenido pensado para que la gente se detenga a mirar tu negocio.</p>
-          <p class="card__price">Desde {POR CONFIRMAR}</p>
-        </article>
-
-        <article class="card reveal">
-          <span class="card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.4" d="m12 4 9 4.4-9 4.4-9-4.4zM6.6 10.6v5.1c0 1.7 2.4 3 5.4 3s5.4-1.3 5.4-3v-5.1M21 8.4v6"/></svg>
-          </span>
-          <h3>Apoyo académico y trabajos digitales</h3>
-          <p>Presentaciones y diapositivas, informes, normas de presentación, tablas, bases de datos y documentos para el colegio, la universidad o el trabajo. Bien hechos y al mejor costo.</p>
-          <p class="card__price">Desde {POR CONFIRMAR}</p>
-        </article>
-
-        <article class="card reveal">
-          <span class="card__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M12 12.5a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5M4.5 20.5c0-3.4 3.4-5.5 7.5-5.5s7.5 2.1 7.5 5.5"/></svg>
-          </span>
-          <h3>Acompañamiento digital personalizado</h3>
-          <p>¿No te llevas bien con lo virtual? Te acompañamos paso a paso: correos, citas y trámites en línea, formularios, plataformas del Estado, envío de documentos y todo lo que se hace por internet. Ideal para adultos mayores y para quien apenas está empezando.</p>
-          <p class="card__price">Desde {POR CONFIRMAR}</p>
-        </article>
+        <div class="svc-group">
+          <h3 class="svc-group__name reveal">Apoyo y acompañamiento</h3>
+          <div class="svc-list">
+            <article class="svc reveal">
+              <span class="svc__n">09</span>
+              <div class="svc__body">
+                <h4 class="svc__title">Apoyo académico y trabajos digitales</h4>
+                <p>Presentaciones, informes, normas de presentación, tablas, bases de datos y documentos para el colegio, la universidad o el trabajo.</p>
+              </div>
+              <div class="svc__meta">
+                <p class="svc__price">Desde <span class="svc__price-v">{POR CONFIRMAR}</span></p>
+                <a class="svc__go" href="#contacto" data-servicio="Apoyo académico o trabajos digitales">Cotizar <span aria-hidden="true">→</span><span class="sr-only"> apoyo académico</span></a>
+              </div>
+            </article>
+            <article class="svc reveal">
+              <span class="svc__n">10</span>
+              <div class="svc__body">
+                <h4 class="svc__title">Acompañamiento digital personalizado</h4>
+                <p>¿No te llevas bien con lo virtual? Te acompañamos paso a paso: correos, citas y trámites en línea, formularios, plataformas del Estado y envío de documentos. Ideal para adultos mayores y para quien apenas empieza.</p>
+              </div>
+              <div class="svc__meta">
+                <p class="svc__price">Desde <span class="svc__price-v">{POR CONFIRMAR}</span></p>
+                <a class="svc__go" href="#contacto" data-servicio="Acompañamiento digital personalizado">Cotizar <span aria-hidden="true">→</span><span class="sr-only"> acompañamiento digital</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
 
       </div>
+      <!-- ▲▲▲ FIN ZONA EDITABLE · PRECIOS ▲▲▲ -->
 
       <p class="nota reveal">
-        ¿Necesitas algo que no está en la lista? Escríbenos: si es digital, probablemente lo hacemos.
+        ¿Necesitas algo que no está en la lista? <a class="link-gold" href="#contacto" data-servicio="Otro">Escríbenos</a>: si es digital, probablemente lo hacemos.
       </p>
     </div>
   </section>
 
-  <section class="section section--alt" id="proceso">
+  <!-- ===========================================================
+       PROCESO — cómo trabajamos (4 pasos)
+       Qué es: línea de tiempo horizontal (vertical en móvil).
+       Función: quitar miedo a contratar; explica que se ve antes de pagar.
+       Depende de: .steps, .step (CSS).
+       =========================================================== -->
+  <section class="section section--alt" id="proceso" aria-labelledby="proceso-titulo">
     <div class="container">
-      <p class="eyebrow reveal">Cómo trabajamos</p>
-      <h2 class="section__title reveal">Cuatro pasos, cero sorpresas</h2>
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow reveal"><span class="eyebrow__n">02</span>Cómo trabajamos</p>
+          <h2 class="section__title reveal" id="proceso-titulo">Cuatro pasos, cero sorpresas</h2>
+        </div>
+      </header>
 
       <ol class="steps">
         <li class="step reveal">
-          <span class="step__n">01</span>
+          <span class="step__n" aria-hidden="true">01</span>
           <h3>Nos cuentas</h3>
           <p>Nos escribes por WhatsApp o por el formulario y nos dices qué necesitas. Te preguntamos lo justo para entender bien el objetivo.</p>
         </li>
         <li class="step reveal">
-          <span class="step__n">02</span>
+          <span class="step__n" aria-hidden="true">02</span>
           <h3>Cotizamos claro</h3>
           <p>Te pasamos el precio por escrito, qué incluye, qué no incluye y en cuánto tiempo lo entregamos. Sin costos escondidos.</p>
         </li>
         <li class="step reveal">
-          <span class="step__n">03</span>
+          <span class="step__n" aria-hidden="true">03</span>
           <h3>Te mostramos antes</h3>
           <p>Ves una muestra o un avance antes del pago final y pides los cambios que quieras. Nada se entrega sin que tú lo apruebes.</p>
         </li>
         <li class="step reveal">
-          <span class="step__n">04</span>
+          <span class="step__n" aria-hidden="true">04</span>
           <h3>Entregamos y acompañamos</h3>
           <p>Recibes tu trabajo terminado y seguimos disponibles después de la entrega para dudas y ajustes.</p>
         </li>
@@ -333,71 +504,99 @@
     </div>
   </section>
 
-  <section class="section" id="proyectos">
+  <!-- ===========================================================
+       PROYECTOS — tipos de páginas entregadas + clientes reales
+       Qué es: 3 capturas de proyectos y la lista tipográfica de
+               nombres de clientes (todos reales, confirmados por JX).
+       Función: prueba social con nombres propios.
+       Depende de: .projects, .project, .clients (CSS).
+       =========================================================== -->
+  <section class="section" id="proyectos" aria-labelledby="proyectos-titulo">
     <div class="container">
-      <p class="eyebrow reveal">Proyectos</p>
-      <h2 class="section__title reveal">Negocios que ya están en internet con nosotros</h2>
-      <p class="section__lead reveal">
-        Restaurantes, tiendas de ropa, servicios técnicos y emprendimientos que hoy tienen
-        su propia página, su dominio y sus pedidos entrando por WhatsApp.
-      </p>
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow reveal"><span class="eyebrow__n">03</span>Proyectos</p>
+          <h2 class="section__title reveal" id="proyectos-titulo">Negocios que ya están en internet con nosotros</h2>
+        </div>
+        <p class="section__lead reveal">
+          Restaurantes, tiendas de ropa, servicios técnicos y emprendimientos que hoy tienen
+          su propia página, su dominio y sus pedidos entrando por WhatsApp.
+        </p>
+      </header>
 
-      <div class="grid grid--3 grid--narrow">
-        <figure class="shot-card reveal">
-          <img src="img/proy-restaurantes.webp" alt="Página web de restaurante diseñada por JX Enterprise" width="270" height="262" loading="lazy" decoding="async">
-          <figcaption>Restaurantes y comidas rápidas</figcaption>
+      <div class="projects">
+        <figure class="project reveal">
+          <img src="img/portafolio/proy-restaurantes.webp" alt="Página web de restaurante diseñada por JX Enterprise" width="270" height="262" loading="lazy" decoding="async">
+          <figcaption><span>01</span>Restaurantes y comidas rápidas</figcaption>
         </figure>
-        <figure class="shot-card reveal">
-          <img src="img/proy-tiendas.webp" alt="Tienda online de ropa diseñada por JX Enterprise" width="264" height="262" loading="lazy" decoding="async">
-          <figcaption>Tiendas de ropa y catálogos</figcaption>
+        <figure class="project reveal">
+          <img src="img/portafolio/proy-tiendas.webp" alt="Tienda online de ropa diseñada por JX Enterprise" width="264" height="262" loading="lazy" decoding="async">
+          <figcaption><span>02</span>Tiendas de ropa y catálogos</figcaption>
         </figure>
-        <figure class="shot-card reveal">
-          <img src="img/proy-empresas.webp" alt="Página web corporativa diseñada por JX Enterprise" width="294" height="262" loading="lazy" decoding="async">
-          <figcaption>Empresas y servicios</figcaption>
+        <figure class="project reveal">
+          <img src="img/portafolio/proy-empresas.webp" alt="Página web corporativa diseñada por JX Enterprise" width="294" height="262" loading="lazy" decoding="async">
+          <figcaption><span>03</span>Empresas y servicios</figcaption>
         </figure>
       </div>
 
-      <ul class="chips reveal" aria-label="Algunos proyectos entregados">
-        <li>Luma's Burger</li>
-        <li>La Pescadería CTG</li>
-        <li>Pizza Río</li>
-        <li>WM Fusión</li>
-        <li>Gato Negro</li>
-        <li>GLOSS by Solo Moda</li>
-        <li>Gera Trenzas</li>
-        <li>PRESENCIA</li>
-        <li>Doriaire</li>
-        <li>Alma Botánica</li>
-      </ul>
+      <div class="clients reveal">
+        <p class="clients__label">Algunos proyectos entregados</p>
+        <ul class="clients__list" aria-label="Algunos proyectos entregados">
+          <li>Luma's Burger</li>
+          <li>La Pescadería CTG</li>
+          <li>Pizza Río</li>
+          <li>WM Fusión</li>
+          <li>Gato Negro</li>
+          <li>GLOSS by Solo Moda</li>
+          <li>Gera Trenzas</li>
+          <li>PRESENCIA</li>
+          <li>Doriaire</li>
+          <li>Alma Botánica</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="section section--alt" id="videos">
+  <!-- ===========================================================
+       VIDEOS — 4 reels de la marca
+       Qué es: videos verticales; en móvil se deslizan de lado
+               (scroll-snap), en escritorio van en 4 columnas.
+       Función: mostrar la marca en movimiento.
+       Depende de: .reels, .reel (CSS) · bloque 5 de script.js
+                   (solo suena un video a la vez).
+       ⚠ preload="none": no se descarga nada hasta que le den play.
+       =========================================================== -->
+  <section class="section section--alt" id="videos" aria-labelledby="videos-titulo">
     <div class="container">
-      <p class="eyebrow reveal">JX en video</p>
-      <h2 class="section__title reveal">Conócenos en un minuto</h2>
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow reveal"><span class="eyebrow__n">04</span>JX en video</p>
+          <h2 class="section__title reveal" id="videos-titulo">Conócenos en un minuto</h2>
+        </div>
+        <p class="reels__hint" aria-hidden="true">Desliza <span>→</span></p>
+      </header>
 
-      <div class="reels">
+      <div class="reels" tabindex="0" aria-label="Videos de JX Enterprise">
         <div class="reel reveal">
-          <video preload="none" playsinline controls poster="img/poster-video-1.jpg" width="720" height="1280">
+          <video preload="none" playsinline controls poster="img/videos/poster-video-1.webp" width="720" height="1280" aria-label="Video 1 de JX Enterprise">
             <source src="video/jx-video-1.mp4" type="video/mp4">
             Tu navegador no puede reproducir este video.
           </video>
         </div>
         <div class="reel reveal">
-          <video preload="none" playsinline controls poster="img/poster-video-2.jpg" width="720" height="1280">
+          <video preload="none" playsinline controls poster="img/videos/poster-video-2.webp" width="720" height="1280" aria-label="Video 2 de JX Enterprise">
             <source src="video/jx-video-2.mp4" type="video/mp4">
             Tu navegador no puede reproducir este video.
           </video>
         </div>
         <div class="reel reveal">
-          <video preload="none" playsinline controls poster="img/poster-video-3.jpg" width="720" height="1280">
+          <video preload="none" playsinline controls poster="img/videos/poster-video-3.webp" width="720" height="1280" aria-label="Video 3 de JX Enterprise">
             <source src="video/jx-video-3.mp4" type="video/mp4">
             Tu navegador no puede reproducir este video.
           </video>
         </div>
         <div class="reel reveal">
-          <video preload="none" playsinline controls poster="img/poster-video-4.jpg" width="720" height="1280">
+          <video preload="none" playsinline controls poster="img/videos/poster-video-4.webp" width="720" height="1280" aria-label="Video 4 de JX Enterprise">
             <source src="video/jx-video-4.mp4" type="video/mp4">
             Tu navegador no puede reproducir este video.
           </video>
@@ -406,92 +605,137 @@
     </div>
   </section>
 
-  <section class="section" id="testimonios">
+  <!-- ===========================================================
+       TESTIMONIOS — capturas reales de WhatsApp + hojas de vida
+       Qué es: 2 capturas (nombres ocultos por privacidad), bloque de
+               hojas de vida con muestra y tira de modelos entregados.
+       Función: confianza con evidencia real, no con frases inventadas.
+       Depende de: .proofs, .shot-card, .feature (CSS).
+       =========================================================== -->
+  <section class="section" id="testimonios" aria-labelledby="testimonios-titulo">
     <div class="container">
-      <p class="eyebrow reveal">Clientes reales</p>
-      <h2 class="section__title reveal">Entregas hechas, clientes contentos</h2>
-      <p class="section__lead reveal">
-        Estas son conversaciones reales de entregas que ya hicimos. Por respeto a la
-        privacidad de nuestros clientes, ocultamos sus nombres y datos personales.
-      </p>
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow reveal"><span class="eyebrow__n">05</span>Clientes reales</p>
+          <h2 class="section__title reveal" id="testimonios-titulo">Entregas hechas, clientes contentos</h2>
+        </div>
+        <p class="section__lead reveal">
+          Conversaciones reales de entregas que ya hicimos. Por respeto a la privacidad de
+          nuestros clientes, ocultamos sus nombres y datos personales.
+        </p>
+      </header>
 
-      <div class="grid grid--2">
-        <figure class="shot-card shot-card--wide reveal">
-          <img src="img/testimonios-web.webp" alt="Conversaciones de WhatsApp con clientes satisfechos por sus páginas web" width="835" height="438" loading="lazy" decoding="async">
+      <div class="proofs">
+        <figure class="shot-card reveal">
+          <img src="img/portafolio/testimonios-web.webp" alt="Conversaciones de WhatsApp con clientes satisfechos por sus páginas web" width="835" height="438" loading="lazy" decoding="async">
           <figcaption>Páginas web entregadas</figcaption>
         </figure>
-        <figure class="shot-card shot-card--wide reveal">
-          <img src="img/testimonios-cv.webp" alt="Conversaciones de WhatsApp con clientes satisfechos por sus hojas de vida" width="880" height="520" loading="lazy" decoding="async">
+        <figure class="shot-card reveal">
+          <img src="img/portafolio/testimonios-cv.webp" alt="Conversaciones de WhatsApp con clientes satisfechos por sus hojas de vida" width="880" height="520" loading="lazy" decoding="async">
           <figcaption>Hojas de vida entregadas</figcaption>
         </figure>
       </div>
 
-      <div class="split reveal">
-        <div class="split__txt">
-          <h3>Hojas de vida que abren puertas</h3>
+      <div class="feature reveal">
+        <div class="feature__txt">
+          <p class="eyebrow"><span class="eyebrow__n">JX Currículum</span>Hojas de vida</p>
+          <h3 class="feature__title">Hojas de vida que abren puertas</h3>
           <p>
             Cada hoja de vida que entregamos representa una persona que confió en nosotros para
             dar el siguiente paso en su futuro profesional. Primero te enviamos una muestra en
             PDF con marca de agua para tu revisión; después del pago recibes tu archivo final en
             PDF y en Word editable, sin marcas.
           </p>
-          <a class="btn btn--gold" href="https://wa.me/573150519663?text=Hola%20JX%20Enterprise%2C%20quiero%20mi%20hoja%20de%20vida%20profesional" target="_blank" rel="noopener">Quiero mi hoja de vida</a>
+          <a class="btn btn--line" href="#contacto" data-servicio="Hoja de vida profesional">Quiero mi hoja de vida</a>
         </div>
-        <img class="split__img" src="img/mockup-cv.webp" alt="Muestra de hoja de vida profesional diseñada por JX Enterprise" width="450" height="482" loading="lazy" decoding="async">
+        <img class="feature__img" src="img/portafolio/mockup-cv.webp" alt="Muestra de hoja de vida profesional diseñada por JX Enterprise" width="450" height="482" loading="lazy" decoding="async">
       </div>
 
-      <img class="shot shot--strip reveal" src="img/muestras-cv.webp" alt="Cuatro modelos de hojas de vida entregadas por JX Enterprise" width="1040" height="223" loading="lazy" decoding="async">
+      <img class="strip reveal" src="img/portafolio/muestras-cv.webp" alt="Cuatro modelos de hojas de vida entregadas por JX Enterprise" width="1040" height="223" loading="lazy" decoding="async">
     </div>
   </section>
 
-  <section class="section section--alt" id="fundadores">
+  <!-- ===========================================================
+       FUNDADORES — la J y la X, separadas, con el nombre de cada dueño
+       Qué es: las dos letras recortadas del logo en HD
+               (img/marca/letra-j-jehanpier.webp y letra-x-axael.webp).
+       Función: poner rostro (y nombre propio) a la marca.
+       Depende de: .founders, .founder (CSS).
+       ⚠ JX pidió conservar esta sección tal cual (J y X + nombres).
+         Ambos fundadores autorizaron aparecer. Nada más personal va aquí.
+       =========================================================== -->
+  <section class="section section--alt founders-sec" id="fundadores" aria-labelledby="fundadores-titulo">
     <div class="container">
-      <p class="eyebrow reveal">Nosotros</p>
-      <h2 class="section__title reveal">Las dos letras detrás de JX</h2>
-      <p class="section__lead reveal">
-        JX no es una plantilla ni un call center. Somos dos personas que respondemos
-        directamente, con nombre propio, por cada trabajo que sale de aquí.
-      </p>
+      <header class="sec-head sec-head--center">
+        <p class="eyebrow reveal"><span class="eyebrow__n">06</span>Nosotros</p>
+        <h2 class="section__title reveal" id="fundadores-titulo">Las dos letras detrás de JX</h2>
+        <p class="section__lead reveal">
+          JX no es una plantilla ni un call center. Somos dos personas que respondemos
+          directamente, con nombre propio, por cada trabajo que sale de aquí.
+        </p>
+      </header>
 
       <div class="founders">
         <article class="founder reveal">
-          <img class="founder__letter" src="img/letra-j-dorado.webp" alt="Letra J del logo de JX Enterprise" width="420" height="690" loading="lazy" decoding="async">
-          <h3 class="founder__name">Jehanpier Estrada Cabarcas</h3>
-          <p class="founder__role">Cofundador</p>
-          <p class="founder__txt">Diseño y desarrollo. Se encarga de que cada página quede rápida, ordenada y funcionando como debe ser.</p>
+          <div class="founder__mark">
+            <img class="founder__letter founder__letter--j" src="img/marca/letra-j-jehanpier.webp" alt="Letra J del logo de JX Enterprise, de Jehanpier" width="319" height="550" loading="lazy" decoding="async">
+          </div>
+          <div class="founder__info">
+            <p class="founder__role">La J · Cofundador</p>
+            <h3 class="founder__name">Jehanpier Estrada Cabarcas</h3>
+            <p class="founder__txt">Diseño y desarrollo. Se encarga de que cada página quede rápida, ordenada y funcionando como debe ser.</p>
+          </div>
         </article>
 
         <span class="founders__amp" aria-hidden="true">&amp;</span>
 
         <article class="founder reveal">
-          <img class="founder__letter" src="img/letra-x-dorado.webp" alt="Letra X del logo de JX Enterprise" width="420" height="442" loading="lazy" decoding="async">
-          <h3 class="founder__name">Axael Siani Sánchez</h3>
-          <p class="founder__role">Cofundador</p>
-          <p class="founder__txt">Socio fundador de JX Enterprise. Juntos levantamos esta empresa desde cero, con la idea de hacer las cosas bien y de frente.</p>
+          <div class="founder__mark">
+            <img class="founder__letter founder__letter--x" src="img/marca/letra-x-axael.webp" alt="Letra X del logo de JX Enterprise, de Axael" width="590" height="638" loading="lazy" decoding="async">
+          </div>
+          <div class="founder__info">
+            <p class="founder__role">La X · Cofundador</p>
+            <h3 class="founder__name">Axael Siani Sánchez</h3>
+            <p class="founder__txt">Socio fundador de JX Enterprise. Juntos levantamos esta empresa desde cero, con la idea de hacer las cosas bien y de frente.</p>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="confianza">
+  <!-- ===========================================================
+       CONFIANZA — 4 razones
+       Qué es: 4 compromisos con numeración romana.
+       Función: cerrar dudas antes del contacto.
+       Depende de: .reasons, .reason (CSS).
+       =========================================================== -->
+  <section class="section" id="confianza" aria-labelledby="confianza-titulo">
     <div class="container">
-      <p class="eyebrow reveal">Por qué confiar en JX</p>
-      <h2 class="section__title reveal">Trabajamos de frente</h2>
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow reveal"><span class="eyebrow__n">07</span>Por qué confiar en JX</p>
+          <h2 class="section__title reveal" id="confianza-titulo">Trabajamos de frente</h2>
+        </div>
+      </header>
 
-      <div class="grid grid--4">
-        <div class="trust reveal">
+      <div class="reasons">
+        <div class="reason reveal">
+          <span class="reason__n" aria-hidden="true">I</span>
           <h3>Atención directa</h3>
           <p>Hablas con quien hace el trabajo, no con un intermediario. Sin robots y sin plantillas de respuesta.</p>
         </div>
-        <div class="trust reveal">
+        <div class="reason reveal">
+          <span class="reason__n" aria-hidden="true">II</span>
           <h3>Ves antes de pagar</h3>
           <p>Te mostramos una muestra o un avance antes del pago final. Si algo no te gusta, se cambia.</p>
         </div>
-        <div class="trust reveal">
+        <div class="reason reveal">
+          <span class="reason__n" aria-hidden="true">III</span>
           <h3>Tu información protegida</h3>
           <p>Tratamos tus datos con reserva y solo para lo que nos autorizas, conforme a la Ley 1581 de 2012.</p>
         </div>
-        <div class="trust reveal">
+        <div class="reason reveal">
+          <span class="reason__n" aria-hidden="true">IV</span>
           <h3>Precios claros</h3>
           <p>El valor total va por escrito antes de empezar, con lo que incluye y lo que no. Sin cobros sorpresa.</p>
         </div>
@@ -499,31 +743,88 @@
     </div>
   </section>
 
-  <section class="section section--alt" id="contacto">
+  <!-- ===========================================================
+       PREGUNTAS FRECUENTES
+       Qué es: acordeón nativo (<details>), sin JavaScript.
+       Función: responder lo de siempre y ganar espacio en Google
+                (las mismas preguntas están en el JSON-LD FAQPage).
+       Depende de: .faq (CSS).
+       ⚠ SE REPITE EN: JSON-LD "FAQPage" del <head>. Si cambias una
+         respuesta aquí, cámbiala allá también.
+       =========================================================== -->
+  <section class="section section--alt" id="preguntas" aria-labelledby="preguntas-titulo">
+    <div class="container faq-wrap">
+      <header class="sec-head sec-head--stack">
+        <p class="eyebrow reveal"><span class="eyebrow__n">08</span>Preguntas frecuentes</p>
+        <h2 class="section__title reveal" id="preguntas-titulo">Lo que siempre nos preguntan</h2>
+      </header>
+
+      <div class="faq reveal">
+        <details>
+          <summary>¿Atienden solo en Cartagena?</summary>
+          <p>No. Estamos en Cartagena de Indias y atendemos clientes en toda Colombia por WhatsApp, correo y el formulario de la página.</p>
+        </details>
+        <details>
+          <summary>¿Puedo ver el trabajo antes de pagarlo completo?</summary>
+          <p>Sí. Te mostramos una muestra o un avance antes del pago final y puedes pedir los cambios que quieras. Nada se entrega sin tu aprobación.</p>
+        </details>
+        <details>
+          <summary>¿En qué formato entregan la hoja de vida?</summary>
+          <p>Primero recibes una muestra en PDF con marca de agua para revisarla. Después del pago recibes el archivo final en PDF y en Word editable, sin marcas.</p>
+        </details>
+        <details>
+          <summary>¿Cómo sé cuánto me va a costar?</summary>
+          <p>Antes de empezar te pasamos el precio total por escrito, con lo que incluye, lo que no incluye y el tiempo de entrega. Sin costos escondidos.</p>
+        </details>
+        <details>
+          <summary>¿Me ayudan si no sé manejar internet?</summary>
+          <p>Sí. Con el acompañamiento digital personalizado te guiamos paso a paso en correos, citas, trámites en línea, formularios y plataformas del Estado.</p>
+        </details>
+        <details>
+          <summary>¿Cuál es el horario de atención?</summary>
+          <p>Atendemos de lunes a sábado, de 8:00 a.m. a 8:00 p.m.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================================
+       CONTACTO — formulario + canales + PQR
+       Qué es: formulario que envía a /api/contacto (Resend). Si el
+               correo no está configurado, abre WhatsApp con el mensaje.
+       Función: recibir cotizaciones, soporte y PQR.
+       Depende de: .contact, .form, .field (CSS) · bloque 8 de script.js
+                   · functions/api/contacto.js.
+       =========================================================== -->
+  <section class="section" id="contacto" aria-labelledby="contacto-titulo">
     <div class="container">
-      <p class="eyebrow reveal">Contacto</p>
-      <h2 class="section__title reveal">Cuéntanos qué necesitas</h2>
-      <p class="section__lead reveal">
-        Escríbenos por WhatsApp para una respuesta rápida, o déjanos el formulario y te
-        contestamos al correo. También recibimos por aquí tus peticiones, quejas y reclamos.
-      </p>
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow reveal"><span class="eyebrow__n">09</span>Contacto</p>
+          <h2 class="section__title reveal" id="contacto-titulo">Cuéntanos qué necesitas</h2>
+        </div>
+        <p class="section__lead reveal">
+          Déjanos el formulario y te contestamos al correo, o escríbenos por WhatsApp para una
+          respuesta rápida. Por aquí también recibimos peticiones, quejas y reclamos.
+        </p>
+      </header>
 
       <div class="contact">
         <form class="form reveal" id="formContacto" novalidate>
           <div class="field">
             <label for="nombre">Nombre completo *</label>
-            <input type="text" id="nombre" name="nombre" autocomplete="name" required>
-            <p class="err" data-err="nombre"></p>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required aria-describedby="err-nombre">
+            <p class="err" id="err-nombre" data-err="nombre"></p>
           </div>
 
           <div class="field-row">
             <div class="field">
               <label for="correo">Correo electrónico *</label>
-              <input type="email" id="correo" name="correo" autocomplete="email" required>
-              <p class="err" data-err="correo"></p>
+              <input type="email" id="correo" name="correo" autocomplete="email" inputmode="email" required aria-describedby="err-correo">
+              <p class="err" id="err-correo" data-err="correo"></p>
             </div>
             <div class="field">
-              <label for="telefono">WhatsApp</label>
+              <label for="telefono">WhatsApp <span class="field__opt">(opcional)</span></label>
               <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel">
             </div>
           </div>
@@ -561,33 +862,47 @@
 
           <div class="field">
             <label for="mensaje">Cuéntanos con tus palabras *</label>
-            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
-            <p class="err" data-err="mensaje"></p>
+            <textarea id="mensaje" name="mensaje" rows="5" required aria-describedby="err-mensaje"></textarea>
+            <p class="err" id="err-mensaje" data-err="mensaje"></p>
           </div>
 
           <div class="check">
-            <input type="checkbox" id="autoriza" name="autoriza" required>
+            <input type="checkbox" id="autoriza" name="autoriza" required aria-describedby="err-autoriza">
             <label for="autoriza">
               Autorizo a JX Enterprise el tratamiento de mis datos personales para responder mi
               solicitud, de acuerdo con la <a href="privacidad.html">política de tratamiento de datos</a>. *
             </label>
           </div>
-          <p class="err" data-err="autoriza"></p>
+          <p class="err" id="err-autoriza" data-err="autoriza"></p>
 
-          <input type="text" name="empresa_web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <!-- Campo trampa antibots: invisible para personas. No borrar. -->
+          <div class="hp" aria-hidden="true">
+            <label for="empresa_web">No llenar</label>
+            <input type="text" id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off">
+          </div>
 
-          <button class="btn btn--gold btn--lg btn--block" type="submit" id="btnEnviar">Enviar mensaje</button>
+          <button class="btn btn--primary btn--lg btn--block" type="submit" id="btnEnviar">Enviar mensaje</button>
           <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
-          <p class="form__legal">Los campos marcados con * son obligatorios. Respondemos en un plazo máximo de 15 días hábiles.</p>
+          <p class="form__legal">Los campos con * son obligatorios. Respondemos las PQR en un plazo máximo de 15 días hábiles.</p>
         </form>
 
         <aside class="contact__side reveal">
+          <!-- ▼▼▼ ZONA EDITABLE · CONTACTO ▼▼▼
+               QUÉ CAMBIAR: WhatsApp, correo, ubicación y horario.
+               CÓMO: cambia el texto entre > y <.
+               LÍMITE: el teléfono siempre con indicativo (+57).
+               ⚠ SE REPITE EN: enlaces wa.me de toda la página (botón flotante, cierre, footer),
+                 js/script.js (constantes WA y CORREO), JSON-LD "telephone", "email" y
+                 "openingHoursSpecification" (en el <head>), FAQ del horario, 404.html,
+                 páginas legales y llms.txt. SI CAMBIA, HAY QUE CAMBIARLO EN TODOS (lo hace JX).
+               NO TOCAR: nada fuera de esta zona.
+          -->
           <div class="contact__box">
             <h3>Canales directos</h3>
             <ul class="contact__list">
               <li>
                 <span class="contact__lbl">WhatsApp</span>
-                <a href="https://wa.me/573150519663?text=Hola%20JX%20Enterprise" target="_blank" rel="noopener">+57 315 051 9663</a>
+                <a href="https://wa.me/573150519663?text=Hola%20JX%20Enterprise%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">+57 315 051 9663</a>
               </li>
               <li>
                 <span class="contact__lbl">Correo</span>
@@ -602,44 +917,69 @@
                 <span>Lunes a sábado, 8:00 a.m. – 8:00 p.m.</span>
               </li>
             </ul>
-            <a class="btn btn--gold btn--block" href="https://wa.me/573150519663?text=Hola%20JX%20Enterprise%2C%20quiero%20cotizar%20un%20servicio" target="_blank" rel="noopener">Abrir WhatsApp</a>
           </div>
+          <!-- ▲▲▲ FIN ZONA EDITABLE · CONTACTO ▲▲▲ -->
 
-          <div class="contact__box">
+          <div class="contact__box contact__box--pqr">
             <h3>Peticiones, quejas y reclamos</h3>
             <p>
-              Si tienes una inconformidad con un servicio, puedes radicarla por el formulario
-              eligiendo <strong>PQR</strong>, o escribirnos al correo. Te damos respuesta dentro
-              del plazo legal.
+              Si tienes una inconformidad con un servicio, radícala por el formulario eligiendo
+              <strong>PQR</strong>, o escríbenos al correo. Te respondemos dentro del plazo legal.
             </p>
-            <a class="link-gold" href="pqr.html">Ver cómo funciona una PQR</a>
+            <a class="link-arrow" href="pqr.html">Cómo funciona una PQR <span aria-hidden="true">→</span></a>
           </div>
         </aside>
       </div>
     </div>
   </section>
 
-  <section class="cta-final">
-    <div class="container">
-      <h2 class="reveal">¿Listo para dar el siguiente paso?</h2>
-      <p class="reveal">Escríbenos hoy y te decimos exactamente cómo lo resolvemos.</p>
-      <a class="btn btn--gold btn--lg reveal" href="https://wa.me/573150519663?text=Hola%20JX%20Enterprise%2C%20quiero%20empezar%20un%20proyecto" target="_blank" rel="noopener">Empezar ahora por WhatsApp</a>
+  <!-- ===========================================================
+       CIERRE — mensaje final con los datos de contacto en texto
+       Qué es: frase grande + WhatsApp y correo como texto enlazado
+               (no es un botón de WhatsApp repetido).
+       Función: última invitación antes del footer.
+       Depende de: .closing (CSS).
+       =========================================================== -->
+  <section class="closing" aria-labelledby="cierre-titulo">
+    <div class="container closing__inner">
+      <img class="closing__mark reveal" src="img/marca/logo-jx-plateado.webp" alt="" width="420" height="367" loading="lazy" decoding="async">
+      <h2 class="closing__title reveal" id="cierre-titulo">¿Listo para dar el <em>siguiente paso</em>?</h2>
+      <p class="closing__lead reveal">Escríbenos hoy y te decimos exactamente cómo lo resolvemos.</p>
+      <div class="closing__links reveal">
+        <a href="https://wa.me/573150519663?text=Hola%20JX%20Enterprise%2C%20quiero%20empezar%20un%20proyecto" target="_blank" rel="noopener">
+          <span class="contact__lbl">WhatsApp</span>+57 315 051 9663
+        </a>
+        <a href="mailto:jxenterpriseshop@gmail.com">
+          <span class="contact__lbl">Correo</span>jxenterpriseshop@gmail.com
+        </a>
+      </div>
     </div>
   </section>
 
 </main>
 
+<!-- ===========================================================
+     FOOTER
+     Qué es: marca, enlaces de servicios/empresa/legal, redes,
+             copyright y aviso de derechos de autor.
+     Función: navegación secundaria y cumplimiento legal.
+     Depende de: .footer (CSS) · bloque 6 (año) y 7 (cookies) de script.js.
+     ⚠ REGLA DE MARCA: aquí NO va "Diseño y desarrollo: JX Company"
+       (ese crédito es solo para páginas de clientes).
+     ⚠ Redes ocultas con la clase "pendiente" hasta tener la URL real.
+     =========================================================== -->
 <footer class="footer">
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <img src="img/logo-jx-plateado.webp" alt="Logo de JX Enterprise" width="420" height="367" loading="lazy" decoding="async">
+        <img src="img/marca/logo-jx-plateado.webp" alt="Logo de JX Enterprise" width="420" height="367" loading="lazy" decoding="async">
+        <p class="footer__word">JX <em>Enterprise</em></p>
         <p class="footer__tag">Diseño web y servicios profesionales</p>
-        <p class="footer__addr">Cartagena de Indias, Bolívar — Colombia</p>
+        <p class="footer__addr">Cartagena de Indias, Bolívar · Colombia</p>
       </div>
 
       <nav class="footer__col" aria-label="Servicios">
-        <h3>Servicios</h3>
+        <h2>Servicios</h2>
         <ul>
           <li><a href="#servicios">Páginas web</a></li>
           <li><a href="#servicios">Tiendas online</a></li>
@@ -650,74 +990,90 @@
       </nav>
 
       <nav class="footer__col" aria-label="Empresa">
-        <h3>Empresa</h3>
+        <h2>Empresa</h2>
         <ul>
           <li><a href="#proyectos">Proyectos</a></li>
           <li><a href="#testimonios">Clientes</a></li>
           <li><a href="#fundadores">Nosotros</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
           <li><a href="#contacto">Contacto</a></li>
-          <li><a href="pqr.html">PQR</a></li>
         </ul>
       </nav>
 
       <nav class="footer__col" aria-label="Legal">
-        <h3>Legal</h3>
+        <h2>Legal</h2>
         <ul>
           <li><a href="privacidad.html">Tratamiento de datos</a></li>
           <li><a href="terminos.html">Términos y condiciones</a></li>
           <li><a href="cookies.html">Política de cookies</a></li>
           <li><a href="terminos.html#propiedad">Derechos de autor</a></li>
+          <li><a href="pqr.html">PQR</a></li>
+          <li><button class="footer__btn" type="button" id="ckConfig">Configuración de cookies</button></li>
         </ul>
       </nav>
     </div>
 
     <div class="footer__social">
-      <a class="social" href="https://wa.me/573150519663" target="_blank" rel="noopener" aria-label="WhatsApp">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9a9.8 9.8 0 0 0 1.32 4.94L2 22l5.3-1.38a9.9 9.9 0 0 0 4.73 1.2A9.9 9.9 0 0 0 22 11.92 9.9 9.9 0 0 0 12.04 2m5.8 15.7a8.2 8.2 0 0 1-11.6.68l-.34-.25-3.13.82.83-3.06-.2-.31a8.22 8.22 0 1 1 14.44-4.02 8.2 8.2 0 0 1-2 6.14m-.37-3.32c-.3-.15-1.75-.86-2.02-.96s-.47-.15-.67.15-.77.96-.94 1.16-.35.22-.65.08a8.2 8.2 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.06c-.17-.3 0-.46.13-.6l.45-.53a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.53c0-.15-.67-1.6-.92-2.2s-.49-.5-.67-.51h-.57a1.1 1.1 0 0 0-.8.37 3.35 3.35 0 0 0-1.04 2.48 5.8 5.8 0 0 0 1.22 3.09 13.3 13.3 0 0 0 5.1 4.5c.71.31 1.27.5 1.7.63a4.1 4.1 0 0 0 1.88.12 3.07 3.07 0 0 0 2-1.42 2.5 2.5 0 0 0 .18-1.41c-.07-.13-.27-.2-.57-.35z"/></svg>
+      <a class="social" href="https://wa.me/573150519663" target="_blank" rel="noopener" aria-label="WhatsApp de JX Enterprise">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9a9.8 9.8 0 0 0 1.32 4.94L2 22l5.3-1.38a9.9 9.9 0 0 0 4.73 1.2A9.9 9.9 0 0 0 22 11.92 9.9 9.9 0 0 0 12.04 2m5.8 15.7a8.2 8.2 0 0 1-11.6.68l-.34-.25-3.13.82.83-3.06-.2-.31a8.22 8.22 0 1 1 14.44-4.02 8.2 8.2 0 0 1-2 6.14m-.37-3.32c-.3-.15-1.75-.86-2.02-.96s-.47-.15-.67.15-.77.96-.94 1.16-.35.22-.65.08a8.2 8.2 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.06c-.17-.3 0-.46.13-.6l.45-.53a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.53c0-.15-.67-1.6-.92-2.2s-.49-.5-.67-.51h-.57a1.1 1.1 0 0 0-.8.37 3.35 3.35 0 0 0-1.04 2.48 5.8 5.8 0 0 0 1.22 3.09 13.3 13.3 0 0 0 5.1 4.5c.71.31 1.27.5 1.7.63a4.1 4.1 0 0 0 1.88.12 3.07 3.07 0 0 0 2-1.42 2.5 2.5 0 0 0 .18-1.41c-.07-.13-.27-.2-.57-.35z"/></svg>
       </a>
-      <a class="social" href="mailto:jxenterpriseshop@gmail.com" aria-label="Correo electrónico">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zM3.4 6.8 12 13l8.6-6.2"/></svg>
+      <a class="social" href="mailto:jxenterpriseshop@gmail.com" aria-label="Correo electrónico de JX Enterprise">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zM3.4 6.8 12 13l8.6-6.2"/></svg>
       </a>
-      <a class="social pendiente" href="{POR CONFIRMAR}" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3m4.5 5.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6m5.1-1.6h.01"/></svg>
+      <a class="social pendiente" href="{POR CONFIRMAR}" target="_blank" rel="noopener" aria-label="Instagram de JX Enterprise">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3m4.5 5.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6m5.1-1.6h.01"/></svg>
       </a>
-      <a class="social pendiente" href="{POR CONFIRMAR}" target="_blank" rel="noopener" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H16.7V3.6A21 21 0 0 0 14.3 3.5c-2.4 0-4 1.45-4 4.1v2.3H7.6V13h2.7v8z"/></svg>
+      <a class="social pendiente" href="{POR CONFIRMAR}" target="_blank" rel="noopener" aria-label="Facebook de JX Enterprise">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H16.7V3.6A21 21 0 0 0 14.3 3.5c-2.4 0-4 1.45-4 4.1v2.3H7.6V13h2.7v8z"/></svg>
       </a>
-      <a class="social pendiente" href="{POR CONFIRMAR}" target="_blank" rel="noopener" aria-label="TikTok">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.2 3h-2.7v12.1a2.4 2.4 0 1 1-1.9-2.35V10a5.2 5.2 0 1 0 4.6 5.16V8.9a6.2 6.2 0 0 0 3.6 1.15V7.3a3.6 3.6 0 0 1-3.6-3.6z"/></svg>
+      <a class="social pendiente" href="{POR CONFIRMAR}" target="_blank" rel="noopener" aria-label="TikTok de JX Enterprise">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.2 3h-2.7v12.1a2.4 2.4 0 1 1-1.9-2.35V10a5.2 5.2 0 1 0 4.6 5.16V8.9a6.2 6.2 0 0 0 3.6 1.15V7.3a3.6 3.6 0 0 1-3.6-3.6z"/></svg>
       </a>
-      <a class="social pendiente" href="{POR CONFIRMAR}" target="_blank" rel="noopener" aria-label="Threads">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12.2 21C7 21 4 17.6 4 12S7 3 12.2 3c3.6 0 6 1.6 7.1 4.2M12.4 17c-2 0-3.3-1-3.3-2.3 0-1.4 1.4-2.2 3.2-2.2 2.6 0 4.2 1.3 4.2 3.4 0 2.3-1.8 3.6-4 3.6m-.1-4.5c2.6-.2 4.6.8 4.6 3"/></svg>
+      <a class="social pendiente" href="{POR CONFIRMAR}" target="_blank" rel="noopener" aria-label="Threads de JX Enterprise">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12.2 21C7 21 4 17.6 4 12S7 3 12.2 3c3.6 0 6 1.6 7.1 4.2M12.4 17c-2 0-3.3-1-3.3-2.3 0-1.4 1.4-2.2 3.2-2.2 2.6 0 4.2 1.3 4.2 3.4 0 2.3-1.8 3.6-4 3.6m-.1-4.5c2.6-.2 4.6.8 4.6 3"/></svg>
       </a>
-      <a class="social pendiente" href="{POR CONFIRMAR}" target="_blank" rel="noopener" aria-label="X">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.2 3h3.3l-7.2 8.2L21.8 21h-6.6l-5.2-6.6L4.1 21H.8l7.7-8.8L.5 3h6.8l4.7 6.1zm-1.2 16h1.8L6.8 4.8H4.9z"/></svg>
+      <a class="social pendiente" href="{POR CONFIRMAR}" target="_blank" rel="noopener" aria-label="X (antes Twitter) de JX Enterprise">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.2 3h3.3l-7.2 8.2L21.8 21h-6.6l-5.2-6.6L4.1 21H.8l7.7-8.8L.5 3h6.8l4.7 6.1zm-1.2 16h1.8L6.8 4.8H4.9z"/></svg>
       </a>
-      <a class="social pendiente" href="{POR CONFIRMAR}" target="_blank" rel="noopener" aria-label="YouTube">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.24 5 12 5 12 5s-6.24 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.76 19 12 19 12 19s6.24 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8M10 15.1V8.9l5.2 3.1z"/></svg>
+      <a class="social pendiente" href="{POR CONFIRMAR}" target="_blank" rel="noopener" aria-label="YouTube de JX Enterprise">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.24 5 12 5 12 5s-6.24 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.76 19 12 19 12 19s6.24 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8M10 15.1V8.9l5.2 3.1z"/></svg>
       </a>
     </div>
 
     <div class="footer__legal">
       <p>© <span id="anio">2026</span> JX Enterprise. Todos los derechos reservados.</p>
-      <p>Todo el contenido, diseño, código, textos e imágenes de este sitio son propiedad de JX Enterprise y están protegidos por la Ley 23 de 1982 y la Decisión Andina 351 de 1993. Su reproducción total o parcial sin autorización escrita está prohibida.</p>
+      <p>Todo el contenido, diseño, código, textos e imágenes de este sitio son propiedad de JX Enterprise y están protegidos por la Ley 23 de 1982, la Ley 1915 de 2018 y la Decisión Andina 351 de 1993. Su reproducción total o parcial sin autorización escrita está prohibida.</p>
     </div>
   </div>
 </footer>
 
-<div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+<!-- ===========================================================
+     AVISO DE COOKIES
+     Qué es: banner con Aceptar / Solo las necesarias (mismo peso).
+     Función: consentimiento (Res. SIC 32.126 de 2022). La decisión
+              se guarda y se puede cambiar desde el footer.
+     Depende de: .cookies (CSS) · bloque 7 de script.js.
+     =========================================================== -->
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
   <p>
-    Usamos cookies técnicas para que la página funcione y recordar tu elección. No usamos
-    cookies de publicidad. <a href="cookies.html">Ver política de cookies</a>.
+    Usamos solo cookies técnicas para que la página funcione y recordar tu elección. No usamos
+    cookies de publicidad ni de seguimiento. <a href="cookies.html">Ver política de cookies</a>.
   </p>
   <div class="cookies__btns">
-    <button class="btn btn--ghost btn--sm" type="button" id="ckNo">Solo las necesarias</button>
-    <button class="btn btn--gold btn--sm" type="button" id="ckSi">Aceptar</button>
+    <button class="btn btn--line btn--sm" type="button" id="ckNo">Solo las necesarias</button>
+    <button class="btn btn--line btn--sm" type="button" id="ckSi">Aceptar</button>
   </div>
 </div>
 
-<a class="wa-float" href="https://wa.me/573150519663?text=Hola%20JX%20Enterprise" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9a9.8 9.8 0 0 0 1.32 4.94L2 22l5.3-1.38a9.9 9.9 0 0 0 4.73 1.2A9.9 9.9 0 0 0 22 11.92 9.9 9.9 0 0 0 12.04 2m5.43 12.38c-.3-.15-1.75-.86-2.02-.96s-.47-.15-.67.15-.77.96-.94 1.16-.35.22-.65.08a8.2 8.2 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.06c-.17-.3 0-.46.13-.6l.45-.53a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.53c0-.15-.67-1.6-.92-2.2s-.49-.5-.67-.51h-.57a1.1 1.1 0 0 0-.8.37 3.35 3.35 0 0 0-1.04 2.48 5.8 5.8 0 0 0 1.22 3.09 13.3 13.3 0 0 0 5.1 4.5c.71.31 1.27.5 1.7.63a4.1 4.1 0 0 0 1.88.12 3.07 3.07 0 0 0 2-1.42 2.5 2.5 0 0 0 .18-1.41c-.07-.13-.27-.2-.57-.35z"/></svg>
+<!-- ===========================================================
+     BOTÓN FLOTANTE DE WHATSAPP — el ÚNICO botón de WhatsApp
+     Qué es: círculo dorado fijo abajo a la derecha, sin brillos.
+     Función: contacto inmediato durante todo el scroll.
+     Depende de: .wa-float (CSS) · bloque 2 de script.js
+                 (se oculta al llegar al footer para no taparlo).
+     =========================================================== -->
+<a class="wa-float" href="https://wa.me/573150519663?text=Hola%20JX%20Enterprise%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20un%20servicio" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9a9.8 9.8 0 0 0 1.32 4.94L2 22l5.3-1.38a9.9 9.9 0 0 0 4.73 1.2A9.9 9.9 0 0 0 22 11.92 9.9 9.9 0 0 0 12.04 2m5.43 12.38c-.3-.15-1.75-.86-2.02-.96s-.47-.15-.67.15-.77.96-.94 1.16-.35.22-.65.08a8.2 8.2 0 0 1-2.4-1.48 9 9 0 0 1-1.66-2.06c-.17-.3 0-.46.13-.6l.45-.53a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.53c0-.15-.67-1.6-.92-2.2s-.49-.5-.67-.51h-.57a1.1 1.1 0 0 0-.8.37 3.35 3.35 0 0 0-1.04 2.48 5.8 5.8 0 0 0 1.22 3.09 13.3 13.3 0 0 0 5.1 4.5c.71.31 1.27.5 1.7.63a4.1 4.1 0 0 0 1.88.12 3.07 3.07 0 0 0 2-1.42 2.5 2.5 0 0 0 .18-1.41c-.07-.13-.27-.2-.57-.35z"/></svg>
 </a>
 
 <script src="js/script.js" defer></script>

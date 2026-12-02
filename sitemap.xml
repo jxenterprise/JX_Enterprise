@@ -1,33 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap de JX Enterprise. Dominio provisional: jx-enterprise.pages.dev.
+     Las páginas legales (privacidad, términos, cookies) llevan noindex y por eso no van aquí.
+     Cuando exista el dominio propio, cambiar las <loc> y enviar de nuevo a Search Console. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://jx-enterprise.com/</loc>
-    <lastmod>2026-08-24</lastmod>
+    <loc>https://jx-enterprise.pages.dev/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://jx-enterprise.com/pqr.html</loc>
-    <lastmod>2026-08-24</lastmod>
+    <loc>https://jx-enterprise.pages.dev/pqr.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jx-enterprise.com/privacidad.html</loc>
-    <lastmod>2026-08-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://jx-enterprise.com/terminos.html</loc>
-    <lastmod>2026-08-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://jx-enterprise.com/cookies.html</loc>
-    <lastmod>2026-08-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.4</priority>
   </url>
 </urlset>

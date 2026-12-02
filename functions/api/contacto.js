@@ -86,7 +86,7 @@ export async function onRequestPost({ request, env }) {
       <p style="margin:0;color:#e8e8e6;font-size:14px;line-height:1.7;white-space:pre-wrap">${escapa(d.mensaje)}</p>
     </div>
     <p style="margin:22px 0 0;color:#6b6e73;font-size:11px">
-      El titular autorizó el tratamiento de sus datos conforme a la política publicada en jx-enterprise.com/privacidad.html
+      El titular autorizó el tratamiento de sus datos conforme a la política publicada en jx-enterprise.pages.dev/privacidad.html
     </p>
   </div>
 </div>`;

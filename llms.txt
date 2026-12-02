@@ -3,7 +3,7 @@
 > Estudio de diseño y desarrollo web y servicios digitales profesionales en Cartagena de
 > Indias, Colombia. Atendemos todo el país.
 
-Fundado por Jehanpier Estrada Cabarcas y Axael Siani Sánchez.
+Fundado por Jehanpier Estrada Cabarcas (la J) y Axael Siani Sánchez (la X).
 
 ## Servicios
 - Páginas web y landing pages para negocios
@@ -23,9 +23,17 @@ Fundado por Jehanpier Estrada Cabarcas y Axael Siani Sánchez.
 - Ubicación: Cartagena de Indias, Bolívar, Colombia
 - Horario: lunes a sábado, 8:00 a.m. - 8:00 p.m.
 
+## Secciones
+- [Servicios](https://jx-enterprise.pages.dev/#servicios): los 10 servicios con precio "desde".
+- [Cómo trabajamos](https://jx-enterprise.pages.dev/#proceso): 4 pasos; el cliente ve una muestra antes del pago final.
+- [Proyectos](https://jx-enterprise.pages.dev/#proyectos): restaurantes, tiendas y empresas con página propia.
+- [Nosotros](https://jx-enterprise.pages.dev/#fundadores): los dos fundadores.
+- [Preguntas frecuentes](https://jx-enterprise.pages.dev/#preguntas)
+- [Contacto](https://jx-enterprise.pages.dev/#contacto): formulario, canales y PQR.
+
 ## Páginas
-- [Inicio](https://jx-enterprise.com/)
-- [PQR](https://jx-enterprise.com/pqr.html)
-- [Tratamiento de datos](https://jx-enterprise.com/privacidad.html)
-- [Términos y condiciones](https://jx-enterprise.com/terminos.html)
-- [Política de cookies](https://jx-enterprise.com/cookies.html)
+- [Inicio](https://jx-enterprise.pages.dev/)
+- [PQR](https://jx-enterprise.pages.dev/pqr.html)
+- [Tratamiento de datos](https://jx-enterprise.pages.dev/privacidad.html)
+- [Términos y condiciones](https://jx-enterprise.pages.dev/terminos.html)
+- [Política de cookies](https://jx-enterprise.pages.dev/cookies.html)
