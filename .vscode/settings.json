@@ -1,0 +1,8 @@
+{
+  // Live Server: botón "Go Live" abre la carpeta sitio/ (no la raíz del proyecto)
+  "liveServer.settings.root": "/sitio",
+  "liveServer.settings.port": 5500,
+  "files.eol": "\n",
+  "editor.tabSize": 2,
+  "files.exclude": { "**/.wrangler": true, "**/node_modules": true }
+}

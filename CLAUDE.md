@@ -2,8 +2,9 @@
 
 Contexto para futuras sesiones. Léelo antes de tocar nada de este proyecto.
 
-> **Última actualización:** 1-dic-2026, 18:58 (hora de Colombia) — rediseño editorial completo,
-> auditoría responsive en Android e iPhone y reorganización de carpetas. Ver **Historial** al final.
+> **Última actualización:** 1-dic-2026, 19:18 (hora de Colombia) — proyecto reorganizado:
+> la web pública vive en `sitio/`, backend en `functions/`, base de datos futura en `basedatos/`.
+> Se trabaja en local (VS Code en el PC de JX) + nube (GitHub → Cloudflare Pages). Ver **Historial**.
 
 ---
 
@@ -97,34 +98,60 @@ iconos del `site.webmanifest`, porque ningún navegador soporta favicons en WebP
 
 ---
 
-## Estructura de archivos (reorganizada el 1-dic-2026)
+## Estructura del proyecto (reorganizada el 1-dic-2026, 19:18)
 
 ```
-index.html              Página principal (one-page)
-404.html                Página de error (rutas absolutas /css /img a propósito)
-privacidad.html         Política de tratamiento de datos (Ley 1581/2012) — noindex
-terminos.html           Términos y condiciones + derechos de autor — noindex
-cookies.html            Política de cookies — noindex
-pqr.html                Peticiones, quejas y reclamos — indexable
-site.webmanifest        Nombre, iconos y color (pantalla de inicio del celular)
-css/styles.css          TODO el CSS (tokens en :root), comentado por bloques numerados
-js/script.js            Preloader, menú, reveal, videos, cookies, preselección, formulario
-img/marca/              logo-jx-dorado, logo-jx-plateado, logo-jx-hd (hero),
-                        letra-j-jehanpier, letra-x-axael, og-image (vista previa al compartir)
-img/iconos/             favicon.ico, favicon-32.png, apple-touch-icon.png, icon-192/512.png
-img/portafolio/         mockup-web, mockup-cv, muestras-cv, proy-*, testimonios-*
-img/videos/             poster-video-1…4 (portadas de los reels)
-video/                  Los 4 reels comprimidos para web
-functions/_middleware.js       Redirecciones 301 (www → raíz, /index.html → /, y pages.dev → dominio propio APAGADO)
-functions/api/contacto.js      Endpoint del formulario (Resend)
-_headers                Cabeceras de seguridad y caché
-robots.txt              Permite bots de IA (6), apunta al sitemap
-sitemap.xml             2 URLs indexables (inicio y PQR)
-llms.txt                Resumen de la empresa para modelos de IA
+JX_Enterprise_Web_Oficial/          ← raíz del repo (jxenterprise/JX_Enterprise)
+├── sitio/                          ← LA WEB PÚBLICA. Solo esto se publica en Cloudflare.
+│   ├── index.html                  Página principal (one-page)
+│   ├── 404.html                    Página de error (rutas absolutas /css /img a propósito)
+│   ├── privacidad.html             Tratamiento de datos (Ley 1581/2012) — noindex
+│   ├── terminos.html               Términos y condiciones + derechos de autor — noindex
+│   ├── cookies.html                Política de cookies — noindex
+│   ├── pqr.html                    Peticiones, quejas y reclamos — indexable
+│   ├── css/styles.css              TODO el CSS (tokens en :root), bloques numerados 1–28
+│   ├── js/script.js                Preloader, menú, reveal, videos, cookies, formulario
+│   ├── img/marca/                  logos, logo-jx-hd (hero), letra-j-jehanpier, letra-x-axael, og-image
+│   ├── img/iconos/                 favicon.ico, favicon-32, apple-touch-icon, icon-192/512 (únicos PNG/ICO)
+│   ├── img/portafolio/             mockups, capturas de proyectos y testimonios
+│   ├── img/videos/                 portadas de los reels
+│   ├── video/                      los 4 reels comprimidos
+│   ├── _headers                    seguridad + caché (CSS/JS no-cache)
+│   └── robots.txt · sitemap.xml · llms.txt · site.webmanifest
+├── functions/                      ← BACKEND (Cloudflare Pages Functions). Debe estar en la RAÍZ.
+│   ├── _middleware.js              301: www → raíz, /index.html → /, pages.dev → dominio (APAGADO)
+│   └── api/contacto.js             POST /api/contacto → correo con Resend
+├── basedatos/                      ← FUTURO: Cloudflare D1 (hoy vacío, ver su README)
+│   └── migraciones/                un .sql numerado por cambio (0001_…, 0002_…)
+├── .vscode/                        tarea "Ver la web en local", Live Server apuntando a sitio/
+├── package.json                    solo atajos: `npm run dev` (no hay dependencias ni build)
+├── .dev.vars.example               plantilla de claves para probar el formulario en local
+├── .gitignore · .gitattributes     secretos y basura fuera de Git; saltos de línea LF
+├── CLAUDE.md                       este archivo (privado: ya NO se publica)
+└── README.md                       guía para humanos
 ```
 
-**Nunca** poner CSS o JS sueltos en la raíz. **Nunca** un solo archivo autocontenido.
-Imagen nueva → a su subcarpeta de `img/` según qué es.
+Reglas:
+- **Todo lo que ve el visitante va en `sitio/`.** Nada de documentación, notas ni claves ahí dentro.
+- **`functions/` siempre en la raíz**, nunca dentro de `sitio/` (Cloudflare lo busca en la raíz;
+  dentro de `sitio/` además se publicaría el código fuente).
+- **Nunca** CSS o JS sueltos fuera de `sitio/css` y `sitio/js`. **Nunca** un solo archivo autocontenido.
+- Imagen nueva → WebP → su subcarpeta de `sitio/img/` según qué es.
+- Cloudflare Pages: **Build output directory = `sitio`**, build command vacío, root directory vacío.
+
+### Trabajar en local (PC de JX, Windows + VS Code)
+- Carpeta: `C:\Users\jampi\Documents\JX ENTERPRISE\JX INTERPRISE WEB\JX_Enterprise_Web_Oficial`
+  (clon de GitHub). Respaldo de la versión vieja de agosto en
+  `..\_respaldo_web_vieja_2026-12-01` (fuera del repo; se puede borrar cuando JX quiera).
+- Ver la web: `npm run dev` (o VS Code → Ctrl+Shift+B) → http://localhost:8788 — corre el mismo
+  motor de Cloudflare, con `_headers`, 404, redirecciones y el formulario.
+  Alternativa rápida: extensión Live Server → "Go Live" (solo HTML/CSS/JS, sin formulario).
+- Para probar el envío real de correos: copiar `.dev.vars.example` → `.dev.vars` y poner las claves.
+- GitHub en este PC: **usar la cuenta `jxenterprise`** (dueña del repo, permiso total). El PC
+  también tiene `Jampier-Developer`, que solo puede LEER este repo. Si un push falla por permisos:
+  `gh auth switch -u jxenterprise` y luego `gh auth setup-git`. (Activada así el 1-dic-2026.)
+- Live Server lee `.vscode/settings.json` solo al arrancar: si sale "Cannot GET /index.html",
+  detenerlo (clic en "Port: 5500" abajo en la barra de VS Code) y volver a darle "Go Live".
 
 ---
 
@@ -265,7 +292,7 @@ conviene que un abogado los revise y que se completen razón social, NIT y direc
 
 Registro acumulativo: se suma, nunca se borra.
 
-### `index.html`
+### `sitio/index.html`
 - Cada sección lleva encima un comentario `SECCIÓN / Qué es / Función / Depende de`.
 - `<head>`: SEO completo, OG con URL absoluta a `img/marca/og-image.webp`, JSON-LD
   (`Organization`, `WebSite`, `ProfessionalService` con catálogo de 10 servicios, `FAQPage`).
@@ -273,7 +300,7 @@ Registro acumulativo: se suma, nunca se borra.
 - Sin botones de WhatsApp repetidos: el header, el hero y "Quiero mi hoja de vida" llevan al
   formulario (`#contacto`); WhatsApp = botón flotante + número en texto (contacto, cierre, footer).
 
-### `css/styles.css` (bloques numerados 1–28)
+### `sitio/css/styles.css` (bloques numerados 1–28)
 1 tokens · 2 base · 3 preloader · 4 botones · 5 header/nav · 6 sección base · 7 hero ·
 8 vitrina · 9 servicios · 10 proceso · 11 proyectos · 12 videos · 13 testimonios ·
 14 fundadores · 15 confianza · 16 FAQ · 17 contacto · 18 cierre · 19 footer · 20 cookies ·
@@ -286,14 +313,14 @@ Registro acumulativo: se suma, nunca se borra.
 - ⚠ El preloader tiene red de seguridad en CSS (`preFail`, 8 s) por si el JS no corre.
 - ⚠ Hamburguesa: las 3 líneas van en `position:absolute` centradas; al abrir rotan ±45° → X exacta.
 
-### `js/script.js` (bloques 0–10)
+### `sitio/js/script.js` (bloques 0–10)
 0 clase `js` · 1 preloader · 2 header + ocultar WhatsApp (en el hero en ≤900px y sobre el footer) ·
 3 menú móvil (`#navScrim`, `inert`, Escape, foco) · 4 reveal · 5 un video a la vez · 6 año ·
 7 cookies (+ `#ckConfig` del footer, `body.has-cookies` oculta el WhatsApp flotante) ·
 8 preselección de servicio (`data-servicio`) · 9 formulario · 10 enlace activo del menú.
 
 ### Imágenes generadas el 1-dic-2026
-- `img/marca/logo-jx-hd.webp` (743×645), `letra-j-jehanpier.webp` (319×550),
+- `sitio/img/marca/logo-jx-hd.webp` (743×645), `letra-j-jehanpier.webp` (319×550),
   `letra-x-axael.webp` (590×638): recortadas del logo cuadrado dorado/plata de 1254 px que mandó JX.
   Método: alfa por luminancia sobre el fondo negro + segmentación por componentes conectados;
   la J y la X se tocan en la barra del serif superior (y≈250–360) y el corte va en x≈579–580.
@@ -326,9 +353,24 @@ Registro acumulativo: se suma, nunca se borra.
     vista previa de Cloudflare (`https://claude-pensive-maxwell-n0lih.jx-enterprise.pages.dev`) y
     **fusionado a `main` con aprobación de JX el 1-dic-2026** → Cloudflare Pages publica `main` en
     `https://jx-enterprise.pages.dev`.
+- **1-dic-2026, 19:18 (COT)** — Reorganización del proyecto (sesión de Claude Code en el PC de JX):
+  - La carpeta local vieja (versión de agosto, sin Git) se movió a
+    `..\_respaldo_web_vieja_2026-12-01` y se clonó el repo de GitHub en su lugar.
+  - Web pública movida a `sitio/` con `git mv` (historial conservado). `functions/` queda en la raíz.
+  - Nuevas: `basedatos/` (plan D1), `.vscode/`, `package.json` (`npm run dev`), `.gitignore`,
+    `.gitattributes`, `.dev.vars.example`.
+  - **Arreglo de privacidad:** antes `CLAUDE.md` y `README.md` se podían abrir en
+    `jx-enterprise.pages.dev/CLAUDE.md`. Con `sitio/` como salida ya no se publican.
+  - Probado en local con `wrangler pages dev sitio`: inicio, CSS, JS, imágenes, video, sitemap,
+    404, 301 de /index.html, cabeceras no-cache y /api/contacto (503 esperado) → todo OK.
+  - ⚠ Requiere cambiar en Cloudflare: Settings → Builds → **Build output directory = `sitio`**
+    ANTES de fusionar a `main` (si no, la web publicada sale vacía). El cambio no afecta la
+    versión ya publicada: solo aplica a los próximos despliegues.
+  - JX cambió en Cloudflare el **directorio de salida a `sitio`** (1-dic-2026, ~19:35 COT).
 
 ## Cómo se publica (flujo de trabajo)
 
+0. En el PC: `git checkout main` + `git pull` antes de empezar, para tener lo último de la nube.
 1. Trabajar en una rama, hacer push y abrir PR contra `main`.
 2. Cloudflare Pages (conectado al repo) crea una **vista previa por rama** y la comenta en el PR.
 3. Revisar la vista previa en celular y computador.
