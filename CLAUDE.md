@@ -147,9 +147,11 @@ Reglas:
   motor de Cloudflare, con `_headers`, 404, redirecciones y el formulario.
   Alternativa rápida: extensión Live Server → "Go Live" (solo HTML/CSS/JS, sin formulario).
 - Para probar el envío real de correos: copiar `.dev.vars.example` → `.dev.vars` y poner las claves.
-- ⚠ GitHub en este PC: la cuenta `Jampier-Developer` solo tiene permiso de LECTURA sobre
-  `jxenterprise/JX_Enterprise` (1-dic-2026). Para subir cambios hay que darle permiso de escritura
-  (invitarla como colaboradora) o iniciar sesión con la cuenta `jxenterprise` (`gh auth login`).
+- GitHub en este PC: **usar la cuenta `jxenterprise`** (dueña del repo, permiso total). El PC
+  también tiene `Jampier-Developer`, que solo puede LEER este repo. Si un push falla por permisos:
+  `gh auth switch -u jxenterprise` y luego `gh auth setup-git`. (Activada así el 1-dic-2026.)
+- Live Server lee `.vscode/settings.json` solo al arrancar: si sale "Cannot GET /index.html",
+  detenerlo (clic en "Port: 5500" abajo en la barra de VS Code) y volver a darle "Go Live".
 
 ---
 
