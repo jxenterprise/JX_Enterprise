@@ -1,0 +1,5 @@
+# Copia este archivo como ".dev.vars" (sin .example) para probar el formulario en local.
+# .dev.vars está en .gitignore: tus claves reales NUNCA se suben a GitHub.
+RESEND_API_KEY=pon_aqui_tu_clave
+MAIL_TO=correo_que_recibe@ejemplo.com
+MAIL_FROM=JX Enterprise <no-responder@tudominio.com>

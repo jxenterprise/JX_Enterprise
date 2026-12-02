@@ -4,55 +4,68 @@ Sitio principal de la marca. HTML, CSS y JavaScript puros, sin frameworks ni com
 Publicado en **Cloudflare Pages**: **https://jx-enterprise.pages.dev/**
 (dominio propio `jx-enterprise.com` pendiente).
 
-> **Última actualización:** 1-dic-2026, 18:58 (hora de Colombia) — rediseño editorial, auditoría
-> responsive en Android e iPhone, carpetas ordenadas y corrección de la vista previa en WhatsApp.
+> **Última actualización:** 1-dic-2026, 19:18 (hora de Colombia) — proyecto reorganizado: la web
+> pública vive en `sitio/`; se trabaja en local con VS Code y se publica desde GitHub a Cloudflare.
 > El detalle técnico completo está en `CLAUDE.md`.
 
 ---
 
 ## 1. Verlo en tu computador
 
-Abre `index.html` con doble clic. Funciona casi todo.
-
-El formulario de contacto necesita servidor. Para probarlo completo:
+**Opción completa (recomendada)** — igual que en Cloudflare, con formulario y página 404:
 
 ```bash
-npx wrangler pages dev .
+npm run dev
 ```
 
-Y abre `http://localhost:8788`.
+Y abre `http://localhost:8788`. En VS Code también: **Ctrl+Shift+B** ("Ver la web en local").
+Solo necesitas tener Node.js instalado; no hay que instalar nada más.
+
+**Opción rápida** — extensión **Live Server** de VS Code → botón **Go Live** (abre `sitio/`).
+Sirve para ver diseño y textos; el formulario no envía.
+
+Para probar el envío de correos en local: copia `.dev.vars.example` como `.dev.vars` y pon tus
+claves. Ese archivo nunca se sube a GitHub.
 
 ---
 
 ## 2. Carpetas
 
 ```
-/                     index.html, 404.html, páginas legales y archivos de configuración
-css/styles.css        todo el diseño (colores y tipos en :root, al principio)
-js/script.js          todo el comportamiento
-img/marca/            logos, letras J y X, imagen para compartir (og-image)
-img/iconos/           favicon e iconos del celular (únicos PNG/ICO permitidos)
-img/portafolio/       capturas de trabajos, mockups y testimonios
-img/videos/           portadas de los reels
-video/                los 4 reels
-functions/            redirecciones y el endpoint del formulario (Cloudflare)
+sitio/                LA WEB PÚBLICA (lo único que se publica)
+  index.html, 404.html, privacidad, términos, cookies, pqr
+  css/styles.css      todo el diseño (colores y tipos en :root, al principio)
+  js/script.js        todo el comportamiento
+  img/marca/          logos, letras J y X, imagen para compartir (og-image)
+  img/iconos/         favicon e iconos del celular (únicos PNG/ICO permitidos)
+  img/portafolio/     capturas de trabajos, mockups y testimonios
+  img/videos/         portadas de los reels
+  video/              los 4 reels
+  _headers, robots.txt, sitemap.xml, llms.txt, site.webmanifest
+functions/            el "backend": redirecciones y el envío del formulario (Cloudflare)
+basedatos/            reservada para una base de datos futura (Cloudflare D1)
+.vscode/              atajos de VS Code
+CLAUDE.md, README.md  documentación (privada: no se publica)
 ```
 
 Todas las imágenes van en **WebP** (salvo favicon e iconos). Si te llega una foto nueva en JPG/PNG,
-conviértela a WebP antes de meterla.
+conviértela a WebP antes de meterla en `sitio/img/`.
 
 ---
 
 ## 3. Publicarlo en Cloudflare Pages
 
-### Si el proyecto está conectado a GitHub (recomendado)
-Cada `push` a la rama de producción redespliega solo en 1–2 minutos.
-- **Framework preset:** None · **Build command:** (vacío) · **Build output directory:** `/`
+### Si el proyecto está conectado a GitHub (así está hoy)
+Cada `push` a `main` redespliega solo en 1–2 minutos, y cada rama tiene su propia vista previa.
+- **Framework preset:** None · **Build command:** (vacío) · **Build output directory:** `sitio`
+- ⚠ Desde el 1-dic-2026 la web está en `sitio/`. En Cloudflare → tu proyecto → **Settings →
+  Builds → Build output directory** debe decir `sitio`.
 - La carpeta `functions/` la detecta Cloudflare sola.
 
 ### Si se sube a mano
 **Workers & Pages → tu proyecto → Create deployment → Upload assets** y arrastra el contenido de
-esta carpeta (lo de adentro, no la carpeta comprimida).
+la carpeta `sitio/` (ojo: así el formulario no funciona, porque `functions/` solo se activa con GitHub
+o con `npx wrangler pages deploy sitio`).
 
 ### Conectar el dominio propio (cuando lo compres)
 1. **Custom domains** → agrega `jx-enterprise.com` y `www.jx-enterprise.com`.
@@ -89,7 +102,7 @@ cliente ya escrito.
 
 ## 4. Qué cambiar y dónde
 
-Busca `ZONA EDITABLE` con Ctrl+F en `index.html`: cada zona explica qué se puede cambiar.
+Busca `ZONA EDITABLE` con Ctrl+F en `sitio/index.html`: cada zona explica qué se puede cambiar.
 
 | Zona / cosa | Qué cambia | Archivo | ¿Se repite en otro lado? |
 |---|---|---|---|
@@ -187,3 +200,6 @@ NIT y dirección física.
 - **1-dic-2026, 18:58 (COT)** — Rediseño editorial completo, FAQ nueva, J y X en HD, carpetas de
   imágenes ordenadas, todo en WebP, dominio corregido a `jx-enterprise.pages.dev` (arregla la vista
   previa en WhatsApp), legales con `noindex`, `site.webmanifest`, auditoría responsive en Android e iPhone.
+- **1-dic-2026, 19:18 (COT)** — Proyecto reorganizado: web pública en `sitio/`, `basedatos/` lista
+  para el futuro, atajos de VS Code y `npm run dev` para verla en local. `CLAUDE.md` y `README.md`
+  dejan de ser públicos.

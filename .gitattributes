@@ -1,0 +1,6 @@
+# Guarda todo con saltos de línea LF (igual en Windows, Mac y Cloudflare)
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.webp binary
+*.mp4 binary

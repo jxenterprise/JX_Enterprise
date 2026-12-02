@@ -1,0 +1,9 @@
+{
+  "name": "jx-enterprise-web",
+  "private": true,
+  "description": "Web oficial de JX Enterprise. HTML/CSS/JS puros: no hay build ni dependencias.",
+  "scripts": {
+    "dev": "npx --yes wrangler@4 pages dev sitio --port 8788",
+    "ver": "npx --yes wrangler@4 pages dev sitio --port 8788"
+  }
+}
